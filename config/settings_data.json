@@ -1,3 +1,70 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-  "current": {}
+  "current": {
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "message": "Free delivery on all orders  ✦  2mm acrylic mirror  ✦  UV print finish  ✦  Custom orders welcome  ✦  Ships Pan-India  ✦  MDF hook or 3M tape by product"
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo_text": "WYLL.",
+          "show_logo_text": true,
+          "main_menu": "",
+          "mobile_menu": "",
+          "enable_auth_modal": false,
+          "auth_login_title": "WELCOME",
+          "auth_login_subtitle": "Sign in to view orders, manage addresses, and checkout faster.",
+          "auth_signup_title": "JOIN WYLL",
+          "auth_signup_subtitle": "Join WYLL for order history, saved details, and more.",
+          "auth_bg_color": "#0d0622",
+          "auth_border_color": "#c8f135",
+          "auth_text_color": "#ffffff",
+          "auth_accent_color": "#c8f135"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "promise_1": "Free delivery on all orders",
+          "promise_2": "2mm acrylic mirror",
+          "promise_3": "Made to order in India",
+          "promise_4": "Secure checkout",
+          "logo_text": "WYLL.",
+          "tagline": "Mirror Different",
+          "description": "2mm acrylic mirror wall art that turns heads. Bold shapes, UV print finish, made to order and shipped across India.",
+          "newsletter_label": "Drop alerts",
+          "newsletter_placeholder": "Email address",
+          "newsletter_button": "Join",
+          "instagram_url": "",
+          "whatsapp_url": "",
+          "youtube_url": "",
+          "facebook_url": "",
+          "payments_label": "Secure Payments",
+          "shop_title": "Shop",
+          "shop_menu": "",
+          "info_title": "Info",
+          "info_menu": "",
+          "trust_title": "Why WYLL",
+          "trust_badge_1": "SSL Secured Checkout",
+          "trust_badge_2": "100% Made in India",
+          "trust_badge_3": "Free Delivery",
+          "company_mark": "wyll.store",
+          "copyright_text": "WYLL. All rights reserved. Made with ♥ in India."
+        }
+      }
+    },
+    "content_for_index": []
+  }
 }
