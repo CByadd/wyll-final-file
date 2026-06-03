@@ -1,0 +1,16 @@
+<div class="ann-bar" role="region" aria-label="Announcement">
+  <div class="ann-bar__track">
+    {% assign msg = section.settings.message | default: "Free delivery on all orders  ✦  2mm acrylic mirror  ✦  UV print finish  ✦  Custom orders welcome  ✦  Ships Pan-India  ✦  MDF hook or 3M tape by product" %}
+    {% for i in (1..6) %}
+      <span class="ann-bar__item">{{ msg }}</span>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    { "type": "text", "id": "message", "label": "Message", "default": "Free delivery on all orders  ✦  2mm acrylic mirror  ✦  UV print finish  ✦  Custom orders welcome  ✦  Ships Pan-India  ✦  MDF hook or 3M tape by product" }
+  ]
+}
+{% endschema %}

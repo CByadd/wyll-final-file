@@ -1,0 +1,113 @@
+<section class="spotlight section-pad">
+  <div class="spotlight__bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="spotlight__layout">
+      <div class="spotlight__media fade-up">
+        {% if section.settings.image %}
+          <img class="spotlight__img-main"
+               src="{{ section.settings.image | img_url: '800x1000', crop: 'center' }}"
+               alt="{{ section.settings.title | default: 'Uno Reverse Mirror' | escape }}">
+        {% else %}
+          <div class="spotlight__img-placeholder">
+            UNO<br>REVERSE<br>MIRROR
+          </div>
+        {% endif %}
+        <div class="spotlight__accent-box" aria-hidden="true"></div>
+        <div class="spotlight__accent-dot" aria-hidden="true"></div>
+      </div>
+
+      <div class="spotlight__info fade-up">
+        <span class="spotlight__tag">{{ section.settings.tag }}</span>
+        <h2 class="spotlight__title" style="color:var(--white);">
+          {{ section.settings.title | default: 'UNO REVERSE MIRROR' }}
+        </h2>
+        <p class="spotlight__desc">
+          {{ section.settings.desc | default: 'The most iconic card game, reimagined as wall art. Made with 2mm acrylic mirror, UV print, MDF backing, and a hanging hook on the back. The Uno Reverse Mirror comes in 4 bold colours and 2 sizes to match your space.' }}
+        </p>
+
+        <div class="spotlight__features">
+          <div class="spot-feat">
+            <span class="spot-feat__icon">📐</span>
+            <div>
+              <p class="spot-feat__label">{{ section.settings.feature1_label }}</p>
+              <p class="spot-feat__val">{{ section.settings.feature1_value }}</p>
+            </div>
+          </div>
+          <div class="spot-feat">
+            <span class="spot-feat__icon">🎨</span>
+            <div>
+              <p class="spot-feat__label">{{ section.settings.feature2_label }}</p>
+              <p class="spot-feat__val">{{ section.settings.feature2_value }}</p>
+            </div>
+          </div>
+          <div class="spot-feat">
+            <span class="spot-feat__icon">✨</span>
+            <div>
+              <p class="spot-feat__label">{{ section.settings.feature3_label }}</p>
+              <p class="spot-feat__val">{{ section.settings.feature3_value }}</p>
+            </div>
+          </div>
+          <div class="spot-feat">
+            <span class="spot-feat__icon">🔒</span>
+            <div>
+              <p class="spot-feat__label">{{ section.settings.feature4_label }}</p>
+              <p class="spot-feat__val">{{ section.settings.feature4_value }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight__colors">
+          <span class="spotlight__color-label">{{ section.settings.color_label }}</span>
+          <div class="swatch active" style="background:{{ section.settings.color1_hex }};" data-color="{{ section.settings.color1_name }}" data-image="{% if section.settings.color1_image %}{{ section.settings.color1_image | img_url: '800x1000', crop: 'center' }}{% endif %}" title="{{ section.settings.color1_name }}"></div>
+          <div class="swatch" style="background:{{ section.settings.color2_hex }};" data-color="{{ section.settings.color2_name }}" data-image="{% if section.settings.color2_image %}{{ section.settings.color2_image | img_url: '800x1000', crop: 'center' }}{% endif %}" title="{{ section.settings.color2_name }}"></div>
+          <div class="swatch" style="background:{{ section.settings.color3_hex }};" data-color="{{ section.settings.color3_name }}" data-image="{% if section.settings.color3_image %}{{ section.settings.color3_image | img_url: '800x1000', crop: 'center' }}{% endif %}" title="{{ section.settings.color3_name }}"></div>
+          <div class="swatch" style="background:{{ section.settings.color4_hex }};" data-color="{{ section.settings.color4_name }}" data-image="{% if section.settings.color4_image %}{{ section.settings.color4_image | img_url: '800x1000', crop: 'center' }}{% endif %}" title="{{ section.settings.color4_name }}"></div>
+        </div>
+
+        <div class="spotlight__ctas">
+          <a href="{{ section.settings.product_url | default: '/products/uno-reverse-mirror' }}" class="btn btn-primary">
+            {{ section.settings.primary_button_text }}
+          </a>
+          <a href="{{ section.settings.secondary_url | default: '/collections/all' }}" class="btn btn-outline">{{ section.settings.secondary_button_text }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Spotlight",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Product Image" },
+    { "type": "text", "id": "tag", "label": "Tag", "default": "◈ Featured Drop" },
+    { "type": "text", "id": "title", "label": "Title", "default": "UNO REVERSE MIRROR" },
+    { "type": "textarea", "id": "desc", "label": "Description" },
+    { "type": "text", "id": "feature1_label", "label": "Feature 1 label", "default": "Sizes" },
+    { "type": "text", "id": "feature1_value", "label": "Feature 1 value", "default": "3×2 ft / 24×16 in" },
+    { "type": "text", "id": "feature2_label", "label": "Feature 2 label", "default": "Colours" },
+    { "type": "text", "id": "feature2_value", "label": "Feature 2 value", "default": "4 Bold Options" },
+    { "type": "text", "id": "feature3_label", "label": "Feature 3 label", "default": "Finish" },
+    { "type": "text", "id": "feature3_value", "label": "Feature 3 value", "default": "UV Print" },
+    { "type": "text", "id": "feature4_label", "label": "Feature 4 label", "default": "Material" },
+    { "type": "text", "id": "feature4_value", "label": "Feature 4 value", "default": "2mm Acrylic Mirror" },
+    { "type": "text", "id": "color_label", "label": "Colour label", "default": "Colour:" },
+    { "type": "text", "id": "color1_name", "label": "Colour 1 name", "default": "Red" },
+    { "type": "color", "id": "color1_hex", "label": "Colour 1 swatch", "default": "#CC2222" },
+    { "type": "image_picker", "id": "color1_image", "label": "Colour 1 mirror image" },
+    { "type": "text", "id": "color2_name", "label": "Colour 2 name", "default": "Blue" },
+    { "type": "color", "id": "color2_hex", "label": "Colour 2 swatch", "default": "#2244CC" },
+    { "type": "image_picker", "id": "color2_image", "label": "Colour 2 mirror image" },
+    { "type": "text", "id": "color3_name", "label": "Colour 3 name", "default": "Green" },
+    { "type": "color", "id": "color3_hex", "label": "Colour 3 swatch", "default": "#22AA44" },
+    { "type": "image_picker", "id": "color3_image", "label": "Colour 3 mirror image" },
+    { "type": "text", "id": "color4_name", "label": "Colour 4 name", "default": "Yellow" },
+    { "type": "color", "id": "color4_hex", "label": "Colour 4 swatch", "default": "#CCAA22" },
+    { "type": "image_picker", "id": "color4_image", "label": "Colour 4 mirror image" },
+    { "type": "text", "id": "primary_button_text", "label": "Primary button text", "default": "Shop Uno Mirror →" },
+    { "type": "url", "id": "product_url", "label": "Primary button URL" },
+    { "type": "text", "id": "secondary_button_text", "label": "Secondary button text", "default": "View All Mirrors" },
+    { "type": "url", "id": "secondary_url", "label": "Secondary button URL" }
+  ]
+}
+{% endschema %}

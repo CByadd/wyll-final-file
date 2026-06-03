@@ -1,0 +1,63 @@
+<section class="process-section">
+  <div class="container">
+    <div class="process-layout">
+      <div class="process-content">
+        <p class="eyebrow fade-up">{{ section.settings.eyebrow }}</p>
+        <h2 class="fade-up" style="color:var(--white);margin-bottom:clamp(24px,4vw,40px);">
+          {{ section.settings.heading_line_1 }}<br>{{ section.settings.heading_line_2 }}<br><span class="lime">{{ section.settings.heading_line_3 }}</span>
+        </h2>
+
+        <div class="process-steps">
+          <div class="process-step active fade-up">
+            <span class="process-step__num">01</span>
+            <div>
+              <p class="process-step__title">{{ section.settings.step1_title }}</p>
+              <p class="process-step__desc">{{ section.settings.step1_desc }}</p>
+            </div>
+          </div>
+          <div class="process-step fade-up">
+            <span class="process-step__num">02</span>
+            <div>
+              <p class="process-step__title">{{ section.settings.step2_title }}</p>
+              <p class="process-step__desc">{{ section.settings.step2_desc }}</p>
+            </div>
+          </div>
+          <div class="process-step fade-up">
+            <span class="process-step__num">03</span>
+            <div>
+              <p class="process-step__title">{{ section.settings.step3_title }}</p>
+              <p class="process-step__desc">{{ section.settings.step3_desc }}</p>
+            </div>
+          </div>
+          <div class="process-step fade-up">
+            <span class="process-step__num">04</span>
+            <div>
+              <p class="process-step__title">{{ section.settings.step4_title }}</p>
+              <p class="process-step__desc">{{ section.settings.step4_desc }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Process Section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How It's Made" },
+    { "type": "text", "id": "heading_line_1", "label": "Heading line 1", "default": "FROM FILE" },
+    { "type": "text", "id": "heading_line_2", "label": "Heading line 2", "default": "TO WALL" },
+    { "type": "text", "id": "heading_line_3", "label": "Heading line 3", "default": "MADE HONESTLY" },
+    { "type": "text", "id": "step1_title", "label": "Step 1 title", "default": "Design" },
+    { "type": "textarea", "id": "step1_desc", "label": "Step 1 description", "default": "Each piece starts as a bold wall-art concept, checked against the selected size so the shape and artwork fit cleanly." },
+    { "type": "text", "id": "step2_title", "label": "Step 2 title", "default": "2mm Acrylic Mirror Cut" },
+    { "type": "textarea", "id": "step2_desc", "label": "Step 2 description", "default": "We use 2mm acrylic mirror sheet for a lightweight decorative mirror finish. Acrylic mirror can show reflection distortion from distance, so it is best enjoyed as statement decor." },
+    { "type": "text", "id": "step3_title", "label": "Step 3 title", "default": "UV Print Finish" },
+    { "type": "textarea", "id": "step3_desc", "label": "Step 3 description", "default": "Artwork is UV printed for a crisp, high-output sticker finish on the mirror surface." },
+    { "type": "text", "id": "step4_title", "label": "Step 4 title", "default": "Mounting & Packing" },
+    { "type": "textarea", "id": "step4_desc", "label": "Step 4 description", "default": "Uno card mirrors include MDF board with a hanging hook on the back. Diet Coke and Razor Blade mirrors include 3M double-sided tape for wall pasting." }
+  ]
+}
+{% endschema %}

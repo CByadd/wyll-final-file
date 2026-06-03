@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "return-policy-main",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

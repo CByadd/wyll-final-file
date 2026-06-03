@@ -1,0 +1,47 @@
+{% unless customer %}
+  {% unless request.design_mode %}
+    <script>
+      window.location.href = '/account/login';
+    </script>
+  {% endunless %}
+  <section class="account-page">
+    <div class="account-shell" style="text-align: center; padding: 80px 24px;">
+      <p>Redirecting to login...</p>
+      <p>If you are not redirected, <a href="/account/login" style="color: var(--lime); text-decoration: underline;">click here to log in</a>.</p>
+    </div>
+  </section>
+{% else %}
+<section class="account-page">
+  <div class="account-shell account-shell--wide">
+    <div class="account-copy">
+      <p class="eyebrow">Addresses</p>
+      <h1>DELIVERY DETAILS</h1>
+      <p>Manage saved addresses for faster checkout.</p>
+      <a href="/account" class="btn btn-outline">Back to account</a>
+    </div>
+    <div class="account-card">
+      {% form 'customer_address', customer.new_address %}
+        <div class="form-grid">
+          <label>First name<input type="text" name="address[first_name]"></label>
+          <label>Last name<input type="text" name="address[last_name]"></label>
+        </div>
+        <label>Address<input type="text" name="address[address1]"></label>
+        <label>Apartment / landmark<input type="text" name="address[address2]"></label>
+        <div class="form-grid">
+          <label>City<input type="text" name="address[city]"></label>
+          <label>PIN code<input type="text" name="address[zip]"></label>
+        </div>
+        <label>Phone<input type="tel" name="address[phone]"></label>
+        <button class="pdp-atc" type="submit"><span>Add Address</span></button>
+      {% endform %}
+      <div class="account-address-list">
+        {% for address in customer.addresses %}
+          <div class="account-address">
+            {{ address | format_address }}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endunless %}

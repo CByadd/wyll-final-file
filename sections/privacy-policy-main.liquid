@@ -1,0 +1,24 @@
+<section class="editable-page policy-page">
+  <div class="container">
+    <div class="editable-page__hero fade-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1>{{ section.settings.heading }}</h1>
+      <p>{{ section.settings.updated_text }}</p>
+    </div>
+    <div class="policy-content fade-up">
+      {{ section.settings.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Privacy policy page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "WYLL Store" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Privacy Policy" },
+    { "type": "text", "id": "updated_text", "label": "Updated text", "default": "Last updated: May 2026" },
+    { "type": "richtext", "id": "content", "label": "Policy content", "default": "<p>At WYLL, we respect your privacy. We collect only the information needed to process orders, provide customer support, improve our store, and communicate order updates.</p><p>Information may include your name, email, phone number, shipping address, billing details, order history, and messages sent through our contact forms. Payment details are processed securely by Shopify and approved payment partners; WYLL does not store full card information.</p><p>We may use cookies and analytics to understand store performance and improve your shopping experience. You can disable cookies in your browser, though some store features may not work properly.</p><p>We do not sell personal information. We share order information only with trusted service providers such as payment processors, delivery partners, support tools, and legal authorities when required by law.</p><p>For privacy requests, corrections, or deletion queries, contact us using the details on the Contact page.</p>" }
+  ]
+}
+{% endschema %}

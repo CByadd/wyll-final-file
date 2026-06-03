@@ -1,0 +1,147 @@
+<section class="hero" aria-label="Hero">
+  <div class="hero__grid-overlay" aria-hidden="true"></div>
+
+  <div class="hero__slides">
+    <!-- Slide 1 -->
+    <div class="hero__slide active">
+      <div class="hero__slide-bg" style="background-image:url('{{ section.settings.slide1_image | img_url: '2000x1200', crop: 'center' | default: '' }}'); background-color:#1A0A3C;"></div>
+      <div class="hero__content container">
+        <p class="eyebrow">{{ section.settings.slide1_eyebrow | default: 'New Drop — Diet Coke Mirror' }}</p>
+        <h1 class="hero__title">
+          <span class="block">{{ section.settings.slide1_title_1 }}</span>
+          <span class="block outline">{{ section.settings.slide1_title_2 }}</span>
+          <span class="block">{{ section.settings.slide1_title_3 }}</span>
+        </h1>
+        <p class="hero__sub">{{ section.settings.slide1_sub }}</p>
+        <div class="hero__ctas">
+          <a href="{{ section.settings.slide1_btn1_url | default: '/collections/all' }}" class="btn btn-primary">
+            {{ section.settings.slide1_btn1 | default: 'Shop the Drop' }} →
+          </a>
+          <a href="{{ section.settings.slide1_btn2_url | default: '/collections/new' }}" class="btn btn-outline">
+            {{ section.settings.slide1_btn2 | default: 'View Lookbook' }}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero__slide">
+      <div class="hero__slide-bg" style="background-image:url('{{ section.settings.slide2_image | img_url: '2000x1200', crop: 'center' | default: '' }}'); background-color:#0D1A3C;"></div>
+      <div class="hero__content container">
+        <p class="eyebrow">{{ section.settings.slide2_eyebrow | default: 'Iconic Shape — Uno Reverse Mirror' }}</p>
+        <h1 class="hero__title">
+          <span class="block">{{ section.settings.slide2_title_1 }}</span>
+          <span class="block outline">{{ section.settings.slide2_title_2 }}</span>
+          <span class="block">{{ section.settings.slide2_title_3 }}</span>
+        </h1>
+        <p class="hero__sub">{{ section.settings.slide2_sub }}</p>
+        <div class="hero__ctas">
+          <a href="{{ section.settings.slide2_btn1_url | default: '/products/uno-reverse-mirror' }}" class="btn btn-primary">{{ section.settings.slide2_btn1 }} →</a>
+          <a href="{{ section.settings.slide2_btn2_url | default: '/collections/all' }}" class="btn btn-outline">{{ section.settings.slide2_btn2 }}</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero__slide">
+      <div class="hero__slide-bg" style="background-image:url('{{ section.settings.slide3_image | img_url: '2000x1200', crop: 'center' | default: '' }}'); background-color:#1C0A20;"></div>
+      <div class="hero__content container">
+        <p class="eyebrow">{{ section.settings.slide3_eyebrow | default: 'Sharp Style — Razor Blade Mirror' }}</p>
+        <h1 class="hero__title">
+          <span class="block">{{ section.settings.slide3_title_1 }}</span>
+          <span class="block outline">{{ section.settings.slide3_title_2 }}</span>
+        </h1>
+        <p class="hero__sub">{{ section.settings.slide3_sub }}</p>
+        <div class="hero__ctas">
+          <a href="{{ section.settings.slide3_btn1_url | default: '/products/razor-blade-mirror' }}" class="btn btn-primary">{{ section.settings.slide3_btn1 }} →</a>
+          <a href="{{ section.settings.slide3_btn2_url | default: '/pages/contact' }}" class="btn btn-outline">{{ section.settings.slide3_btn2 }}</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="hero__slide hero__slide--offer">
+      <div class="hero__slide-bg" style="background-image:url('{{ section.settings.slide4_image | img_url: '2000x1200', crop: 'center' | default: '' }}'); background-color:#16091F;"></div>
+      <div class="hero__content container">
+        <p class="eyebrow">{{ section.settings.slide4_eyebrow | default: 'Combo Offer' }}</p>
+        <h1 class="hero__title">
+          <span class="block">{{ section.settings.slide4_title_1 }}</span>
+          <span class="block outline">{{ section.settings.slide4_title_2 }}</span>
+          <span class="block">{{ section.settings.slide4_title_3 }}</span>
+        </h1>
+        <p class="hero__sub">{{ section.settings.slide4_sub }}</p>
+        <div class="hero__ctas">
+          <a href="{{ section.settings.slide4_btn1_url | default: '/products/diet-coke-mirror' }}" class="btn btn-primary">{{ section.settings.slide4_btn1 }} →</a>
+          <a href="{{ section.settings.slide4_btn2_url | default: '/collections/all' }}" class="btn btn-outline">{{ section.settings.slide4_btn2 }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dots -->
+  <div class="hero__nav" aria-label="Slideshow navigation">
+    <button class="hero__dot active" aria-label="Slide 1"></button>
+    <button class="hero__dot" aria-label="Slide 2"></button>
+    <button class="hero__dot" aria-label="Slide 3"></button>
+    <button class="hero__dot" aria-label="Slide 4"></button>
+  </div>
+
+  <!-- Arrows -->
+  <div class="hero__arrows">
+    <button class="hero__arrow hero__arrow--prev" aria-label="Previous slide">←</button>
+    <button class="hero__arrow hero__arrow--next" aria-label="Next slide">→</button>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero__scroll" aria-hidden="true">
+    <div class="hero__scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Slideshow",
+  "settings": [
+    { "type": "image_picker", "id": "slide1_image", "label": "Slide 1 — Background Image" },
+    { "type": "text", "id": "slide1_eyebrow", "label": "Slide 1 Eyebrow", "default": "New Drop — Diet Coke Mirror" },
+    { "type": "text", "id": "slide1_title_1", "label": "Slide 1 title line 1", "default": "MIRRORS" },
+    { "type": "text", "id": "slide1_title_2", "label": "Slide 1 title line 2", "default": "THAT HIT" },
+    { "type": "text", "id": "slide1_title_3", "label": "Slide 1 title line 3", "default": "DIFFERENT" },
+    { "type": "textarea", "id": "slide1_sub", "label": "Slide 1 subtitle", "default": "Acrylic mirror wall art meets internet culture. Lightweight 2mm acrylic pieces with UV print for bold modern spaces." },
+    { "type": "text", "id": "slide1_btn1", "label": "Slide 1 Button 1 Text", "default": "Shop the Drop" },
+    { "type": "url", "id": "slide1_btn1_url", "label": "Slide 1 Button 1 URL" },
+    { "type": "text", "id": "slide1_btn2", "label": "Slide 1 Button 2 Text", "default": "View Lookbook" },
+    { "type": "url", "id": "slide1_btn2_url", "label": "Slide 1 Button 2 URL" },
+    { "type": "image_picker", "id": "slide2_image", "label": "Slide 2 — Background Image" },
+    { "type": "text", "id": "slide2_eyebrow", "label": "Slide 2 Eyebrow", "default": "Iconic Shape — Uno Reverse Mirror" },
+    { "type": "text", "id": "slide2_title_1", "label": "Slide 2 title line 1", "default": "REVERSE" },
+    { "type": "text", "id": "slide2_title_2", "label": "Slide 2 title line 2", "default": "YOUR" },
+    { "type": "text", "id": "slide2_title_3", "label": "Slide 2 title line 3", "default": "SPACE" },
+    { "type": "textarea", "id": "slide2_sub", "label": "Slide 2 subtitle", "default": "4 bold colours. 2 sizes. One card that makes every room a statement." },
+    { "type": "text", "id": "slide2_btn1", "label": "Slide 2 Button 1 Text", "default": "Shop Uno Mirror" },
+    { "type": "url", "id": "slide2_btn1_url", "label": "Slide 2 Button 1 URL" },
+    { "type": "text", "id": "slide2_btn2", "label": "Slide 2 Button 2 Text", "default": "See All Mirrors" },
+    { "type": "url", "id": "slide2_btn2_url", "label": "Slide 2 Button 2 URL" },
+    { "type": "image_picker", "id": "slide3_image", "label": "Slide 3 — Background Image" },
+    { "type": "text", "id": "slide3_eyebrow", "label": "Slide 3 Eyebrow", "default": "Sharp Style — Razor Blade Mirror" },
+    { "type": "text", "id": "slide3_title_1", "label": "Slide 3 title line 1", "default": "EDGE OF" },
+    { "type": "text", "id": "slide3_title_2", "label": "Slide 3 title line 2", "default": "ART" },
+    { "type": "textarea", "id": "slide3_sub", "label": "Slide 3 subtitle", "default": "3 sizes. 2mm acrylic mirror with UV print. A sharp decorative statement for your wall." },
+    { "type": "text", "id": "slide3_btn1", "label": "Slide 3 Button 1 Text", "default": "Shop Razor Mirror" },
+    { "type": "url", "id": "slide3_btn1_url", "label": "Slide 3 Button 1 URL" },
+    { "type": "text", "id": "slide3_btn2", "label": "Slide 3 Button 2 Text", "default": "Custom Order" },
+    { "type": "url", "id": "slide3_btn2_url", "label": "Slide 3 Button 2 URL" },
+    { "type": "image_picker", "id": "slide4_image", "label": "Slide 4 — Combo Offer Background" },
+    { "type": "text", "id": "slide4_eyebrow", "label": "Slide 4 Eyebrow", "default": "Combo Offer" },
+    { "type": "text", "id": "slide4_title_1", "label": "Slide 4 title line 1", "default": "BUY 4FT" },
+    { "type": "text", "id": "slide4_title_2", "label": "Slide 4 title line 2", "default": "DIET COKE" },
+    { "type": "text", "id": "slide4_title_3", "label": "Slide 4 title line 3", "default": "GET RAZOR FREE" },
+    { "type": "textarea", "id": "slide4_sub", "label": "Slide 4 subtitle", "default": "Order the Diet Coke Mirror in 4 ft and get a 14 inch Razor Blade Mirror free. Limited combo offer, while stock lasts." },
+    { "type": "text", "id": "slide4_btn1", "label": "Slide 4 Button 1 Text", "default": "Claim Combo" },
+    { "type": "url", "id": "slide4_btn1_url", "label": "Slide 4 Button 1 URL" },
+    { "type": "text", "id": "slide4_btn2", "label": "Slide 4 Button 2 Text", "default": "See All Mirrors" },
+    { "type": "url", "id": "slide4_btn2_url", "label": "Slide 4 Button 2 URL" }
+  ]
+}
+{% endschema %}

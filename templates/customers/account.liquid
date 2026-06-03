@@ -1,0 +1,42 @@
+{% unless customer %}
+  {% unless request.design_mode %}
+    <script>
+      window.location.href = '/account/login';
+    </script>
+  {% endunless %}
+  <section class="account-page">
+    <div class="account-shell" style="text-align: center; padding: 80px 24px;">
+      <p>Redirecting to login...</p>
+      <p>If you are not redirected, <a href="/account/login" style="color: var(--lime); text-decoration: underline;">click here to log in</a>.</p>
+    </div>
+  </section>
+{% else %}
+<section class="account-page">
+  <div class="account-shell account-shell--wide">
+    <div class="account-copy">
+      <p class="eyebrow">My Account</p>
+      <h1>HELLO, {{ customer.first_name | default: customer.email }}</h1>
+      <p>Track orders, manage addresses, and keep your WYLL details up to date.</p>
+      <a href="/account/logout" class="btn btn-outline">Sign Out</a>
+    </div>
+    <div class="account-card">
+      <h2>Recent Orders</h2>
+      {% if customer.orders.size > 0 %}
+        {% for order in customer.orders limit: 5 %}
+          <a class="account-order" href="{{ order.customer_url }}">
+            <strong>{{ order.name }}</strong>
+            <span>{{ order.created_at | date: "%d %b %Y" }}</span>
+            <span>{{ order.total_price | money }}</span>
+          </a>
+        {% endfor %}
+      {% else %}
+        <p class="account-muted">No orders yet. Your first WYLL mirror will show here.</p>
+      {% endif %}
+      <div class="account-card__links">
+        <a href="/account/addresses">Manage addresses</a>
+        <a href="/collections/all">Shop mirrors</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endunless %}

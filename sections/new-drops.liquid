@@ -1,0 +1,101 @@
+<section class="collection-section new-drops-section">
+  <div class="container">
+    <div class="section-hd fade-up">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="section-hd__title">{{ section.settings.heading }}</h2>
+      </div>
+      <a href="{{ section.settings.collection_url | default: '/collections/frontpage' }}" class="btn btn-outline">{{ section.settings.button_text }}</a>
+    </div>
+
+    {% assign new_drops = section.settings.collection %}
+    {% if new_drops == blank %}
+      {% assign new_drops = collections['frontpage'] %}
+    {% endif %}
+    <div class="product-grid">
+      {% if new_drops != blank and new_drops.products.size > 0 %}
+        {% for product in new_drops.products limit: section.settings.products_count %}
+          {%- assign has_sale = false -%}
+          {%- if product.compare_at_price_min > product.price_min -%}{%- assign has_sale = true -%}{%- endif -%}
+
+          <article class="pcard fade-up" itemscope itemtype="https://schema.org/Product">
+            {% if product.metafields.custom.badge != blank %}
+              <span class="pcard__badge">{{ product.metafields.custom.badge }}</span>
+            {% elsif has_sale %}
+              <span class="pcard__badge">Sale</span>
+            {% elsif forloop.index <= 2 %}
+              <span class="pcard__badge">New Drop</span>
+            {% endif %}
+
+            <div class="pcard__img-wrap">
+              <a href="{{ product.url }}" aria-label="View {{ product.title | escape }}">
+                {% if product.featured_image %}
+                  <img class="pcard__img"
+                       src="{{ product.featured_image | img_url: '600x800', crop: 'center' }}"
+                       {% if product.images.size > 1 %}data-hover-image="{{ product.images[1] | img_url: '600x800', crop: 'center' }}"{% endif %}
+                       alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                       loading="{% if forloop.index <= 3 %}eager{% else %}lazy{% endif %}"
+                       itemprop="image">
+                {% else %}
+                  <div class="pcard__img-placeholder">{{ product.title }}</div>
+                {% endif %}
+              </a>
+
+              <button class="pcard__wishlist" aria-label="Add {{ product.title | escape }} to favourites" data-product-handle="{{ product.handle }}" data-product-title="{{ product.title | escape }}" data-product-url="{{ product.url }}" data-variant-id="{{ product.selected_or_first_available_variant.id }}" data-image="{% if product.featured_image %}{{ product.featured_image | img_url: '220x280', crop: 'center' }}{% endif %}" data-price="{{ product.price | money }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+              </button>
+
+              {% if product.available %}
+                <div class="pcard__overlay">
+                  <button class="pcard__quick-add"
+                          data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                          aria-label="Quick add {{ product.title | escape }}">
+                    + Quick Add
+                  </button>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="pcard__body">
+              <p class="pcard__brand">{{ section.settings.card_brand }}</p>
+              <h3 class="pcard__name" itemprop="name">{{ product.title }}</h3>
+              <p class="pcard__variants">
+                {{ product.variants.size }} variant{% unless product.variants.size == 1 %}s{% endunless %}
+              </p>
+              <div class="pcard__price-row" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                <span class="pcard__price" itemprop="price">
+                  {% if product.price_varies %}From {% endif %}{{ product.price_min | money }}
+                </span>
+                {% if has_sale %}
+                  <span class="pcard__compare">{{ product.compare_at_price_min | money }}</span>
+                {% endif %}
+              </div>
+              <a href="{{ product.url }}" class="pcard__atc" itemprop="url">{{ section.settings.card_button_text }}</a>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        <div class="new-drops-empty fade-up">
+          {{ section.settings.empty_text }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Our New Drops",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Fresh From WYLL" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "OUR NEW DROPS" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "url", "id": "collection_url", "label": "Collection button link" },
+    { "type": "text", "id": "button_text", "label": "Collection button text", "default": "View Collection →" },
+    { "type": "text", "id": "card_brand", "label": "Card brand label", "default": "WYLL." },
+    { "type": "text", "id": "card_button_text", "label": "Card button text", "default": "View Mirror →" },
+    { "type": "text", "id": "empty_text", "label": "Empty state text", "default": "Add products to the Frontpage collection to show them here." },
+    { "type": "range", "id": "products_count", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 6 }
+  ]
+}
+{% endschema %}

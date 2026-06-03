@@ -1,0 +1,40 @@
+<section class="single-media-feature section-pad">
+  <div class="container">
+    <div class="section-hd fade-up">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="section-hd__title">{{ section.settings.heading }}</h2>
+      </div>
+      {% if section.settings.button_url != blank %}
+        <a href="{{ section.settings.button_url }}" class="btn btn-outline">{{ section.settings.button_text }}</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="single-media-feature__frame fade-up">
+    {% if section.settings.video_url != blank %}
+      <video src="{{ section.settings.video_url }}" autoplay muted loop playsinline{% if section.settings.poster != blank %} poster="{{ section.settings.poster | img_url: '1600x900', crop: 'center' }}"{% endif %}></video>
+    {% elsif section.settings.image != blank %}
+      <img src="{{ section.settings.image | img_url: '1800x1000', crop: 'center' }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+    {% else %}
+      <div class="single-media-feature__placeholder">Upload one image or video</div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Single image or video",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "In Your Space" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A MIRROR THAT CHANGES THE ROOM" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "url", "id": "video_url", "label": "Video file URL" },
+    { "type": "image_picker", "id": "poster", "label": "Video poster" },
+    { "type": "text", "id": "button_text", "label": "Button text", "default": "Shop Mirrors" },
+    { "type": "url", "id": "button_url", "label": "Button URL" }
+  ],
+  "presets": [
+    { "name": "Single image or video" }
+  ]
+}
+{% endschema %}

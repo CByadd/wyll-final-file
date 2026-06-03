@@ -1,0 +1,107 @@
+<section class="editable-page contact-page">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-info fade-up">
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h1>{{ section.settings.heading }}</h1>
+        <p class="contact-intro">{{ section.settings.intro }}</p>
+        <div class="contact-quick-tags">
+          <span>Bulk orders</span>
+          <span>Custom mirrors</span>
+          <span>Order support</span>
+          <span>Partnerships</span>
+        </div>
+        {% for block in section.blocks %}
+          {% if block.type == 'contact_item' %}
+            <div class="contact-info__item" {{ block.shopify_attributes }}>
+              <span>{{ block.settings.icon }}</span>
+              <div>
+                <p>{{ block.settings.label }}</p>
+                <strong>{{ block.settings.value }}</strong>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+        <div class="contact-socials">
+          {% if section.settings.instagram_url != blank %}<a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener">IG</a>{% endif %}
+          {% if section.settings.whatsapp_url != blank %}<a href="{{ section.settings.whatsapp_url }}" target="_blank" rel="noopener">WA</a>{% endif %}
+          {% if section.settings.email_url != blank %}<a href="{{ section.settings.email_url }}">EM</a>{% endif %}
+        </div>
+      </div>
+
+      <div class="contact-form-wrap fade-up">
+        {% form 'contact' %}
+          <input type="hidden" name="contact[form_source]" value="WYLL contact page">
+          {% if form.posted_successfully? %}
+            <div class="form-success">
+              <h3>{{ section.settings.success_heading }}</h3>
+              <p>{{ section.settings.success_text }}</p>
+            </div>
+          {% else %}
+            <div class="form-grid">
+              <label>Name<input type="text" name="contact[name]" value="{{ form.name }}" placeholder="{{ section.settings.name_placeholder }}" autocomplete="name"></label>
+              <label>Email *<input type="email" name="contact[email]" value="{{ form.email }}" required placeholder="{{ section.settings.email_placeholder }}" autocomplete="email"></label>
+            </div>
+            <label>Phone / WhatsApp<input type="tel" name="contact[phone]" placeholder="{{ section.settings.phone_placeholder }}" autocomplete="tel"></label>
+            <label>Subject
+              <select name="contact[subject]">
+                <option value="">Select a topic</option>
+                <option>Order Enquiry</option>
+                <option>Custom Order Request</option>
+                <option>Bulk / Wholesale</option>
+                <option>Product Question</option>
+                <option>Return / Exchange</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <div class="form-grid">
+              <label>Quantity / pieces<input type="text" name="contact[quantity]" placeholder="{{ section.settings.quantity_placeholder }}"></label>
+              <label>Delivery timeline<input type="text" name="contact[timeline]" placeholder="{{ section.settings.timeline_placeholder }}"></label>
+            </div>
+            <label>Message *<textarea name="contact[body]" required placeholder="{{ section.settings.message_placeholder }}" rows="6">{{ form.body }}</textarea></label>
+            <p class="contact-form-note">{{ section.settings.form_note }}</p>
+            <button type="submit" class="pdp-atc"><span>{{ section.settings.button_text }}</span></button>
+          {% endif %}
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Get in Touch" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "LET'S TALK." },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Questions about an order, a custom mirror, or bulk pricing? Send us a note and the WYLL team will get back within 24 hours." },
+    { "type": "url", "id": "instagram_url", "label": "Instagram URL" },
+    { "type": "url", "id": "whatsapp_url", "label": "WhatsApp URL" },
+    { "type": "url", "id": "email_url", "label": "Email link" },
+    { "type": "text", "id": "name_placeholder", "label": "Name placeholder", "default": "Your name" },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "you@email.com" },
+    { "type": "text", "id": "phone_placeholder", "label": "Phone placeholder", "default": "+91 00000 00000" },
+    { "type": "text", "id": "quantity_placeholder", "label": "Quantity placeholder", "default": "Example: 25 pieces" },
+    { "type": "text", "id": "timeline_placeholder", "label": "Timeline placeholder", "default": "Example: Needed by 20 June" },
+    { "type": "text", "id": "message_placeholder", "label": "Message placeholder", "default": "Tell us what you need, product style, size, delivery city, and any custom requirements..." },
+    { "type": "textarea", "id": "form_note", "label": "Form note", "default": "This form uses Shopify contact submission. Store admins receive the enquiry at the store contact email, and customers receive Shopify's contact confirmation when enabled in notifications." },
+    { "type": "text", "id": "button_text", "label": "Button text", "default": "Send Message" },
+    { "type": "text", "id": "success_heading", "label": "Success heading", "default": "Message sent" },
+    { "type": "text", "id": "success_text", "label": "Success text", "default": "Thank you. We will reply within 24 hours." }
+  ],
+  "blocks": [
+    {
+      "type": "contact_item",
+      "name": "Contact item",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon", "default": "✉" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Email" },
+        { "type": "text", "id": "value", "label": "Value", "default": "hello@wyll.store" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Contact page", "blocks": [{ "type": "contact_item" }, { "type": "contact_item" }, { "type": "contact_item" }] }
+  ]
+}
+{% endschema %}

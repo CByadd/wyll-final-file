@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "shipping-policy-main",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,31 @@
+<section class="newsletter-section">
+  <div class="container newsletter-inner">
+    <p class="eyebrow fade-up" style="justify-content:center;">{{ section.settings.eyebrow }}</p>
+    <h2 class="newsletter-section__title fade-up">{{ section.settings.title_line_1 }}<br><span class="lime">{{ section.settings.title_line_2 }}</span></h2>
+    <p class="newsletter-section__sub fade-up">{{ section.settings.subtext }}</p>
+    {% form 'customer', id: 'newsletter-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="newsletter-form fade-up">
+        <input type="email" name="contact[email]" placeholder="{{ section.settings.placeholder }}" required autocomplete="email">
+        <button type="submit">{{ section.settings.button_text }}</button>
+      </div>
+      {% if form.posted_successfully? %}
+        <p class="fade-up" style="margin-top:16px;font-family:var(--font-mono);font-size:.7rem;color:var(--lime);">{{ section.settings.success_text }}</p>
+      {% endif %}
+    {% endform %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Newsletter CTA",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Be First. Drop Alerts." },
+    { "type": "text", "id": "title_line_1", "label": "Title line 1", "default": "STAY IN" },
+    { "type": "text", "id": "title_line_2", "label": "Title line 2", "default": "THE LOOP" },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "New mirrors drop fast and sell out faster. Get notified before anyone else — no spam, ever." },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "your@email.com" },
+    { "type": "text", "id": "button_text", "label": "Button text", "default": "Subscribe →" },
+    { "type": "text", "id": "success_text", "label": "Success text", "default": "✦ You're in! Watch your inbox." }
+  ]
+}
+{% endschema %}

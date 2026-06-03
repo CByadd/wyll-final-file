@@ -1,0 +1,37 @@
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item fade-up">
+        <p class="stat-num">{{ section.settings.stat1_num }}</p>
+        <p class="stat-label">{{ section.settings.stat1_label }}</p>
+      </div>
+      <div class="stat-item fade-up">
+        <p class="stat-num">{{ section.settings.stat2_num }}</p>
+        <p class="stat-label">{{ section.settings.stat2_label }}</p>
+      </div>
+      <div class="stat-item fade-up">
+        <p class="stat-num">{{ section.settings.stat3_num }}</p>
+        <p class="stat-label">{{ section.settings.stat3_label }}</p>
+      </div>
+      <div class="stat-item fade-up">
+        <p class="stat-num">{{ section.settings.stat4_num }}</p>
+        <p class="stat-label">{{ section.settings.stat4_label }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Stats",
+  "settings": [
+    { "type": "text", "id": "stat1_num", "label": "Stat 1 number", "default": "500+" },
+    { "type": "text", "id": "stat1_label", "label": "Stat 1 label", "default": "Mirrors Delivered" },
+    { "type": "text", "id": "stat2_num", "label": "Stat 2 number", "default": "15+" },
+    { "type": "text", "id": "stat2_label", "label": "Stat 2 label", "default": "Unique Designs" },
+    { "type": "text", "id": "stat3_num", "label": "Stat 3 number", "default": "4.9★" },
+    { "type": "text", "id": "stat3_label", "label": "Stat 3 label", "default": "Average Rating" },
+    { "type": "text", "id": "stat4_num", "label": "Stat 4 number", "default": "100%" },
+    { "type": "text", "id": "stat4_label", "label": "Stat 4 label", "default": "Made in India" }
+  ]
+}
+{% endschema %}

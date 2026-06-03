@@ -1,0 +1,22 @@
+<section class="account-page">
+  <div class="account-shell">
+    <div class="account-copy">
+      <p class="eyebrow">Create Account</p>
+      <h1>JOIN WYLL</h1>
+      <p>Create a Shopify customer account for order history, saved details, and faster checkout.</p>
+    </div>
+    <div class="account-card">
+      {% form 'create_customer' %}
+        {{ form.errors | default_errors }}
+        <div class="form-grid">
+          <label>First name<input type="text" name="customer[first_name]" autocomplete="given-name"></label>
+          <label>Last name<input type="text" name="customer[last_name]" autocomplete="family-name"></label>
+        </div>
+        <label>Email<input type="email" name="customer[email]" autocomplete="email" required></label>
+        <label>Password<input type="password" name="customer[password]" autocomplete="new-password" required></label>
+        <button class="pdp-atc" type="submit"><span>Create Account</span></button>
+      {% endform %}
+      <div class="account-card__links"><a href="/account/login">Already have an account?</a></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+<section class="faq-section">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-aside fade-up">
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 style="color:var(--white);">{{ section.settings.heading }}</h2>
+        <p class="faq-aside__desc">{{ section.settings.desc }}</p>
+        <a href="{{ section.settings.button_url | default: '/pages/contact' }}" class="btn btn-outline">{{ section.settings.button_text }}</a>
+      </div>
+
+      <div class="faq-list fade-up">
+        {% for i in (1..10) %}
+          {% assign q_id = 'q' | append: i %}
+          {% assign a_id = 'a' | append: i %}
+          {% if section.settings[q_id] != blank and section.settings[a_id] != blank %}
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>{{ section.settings[q_id] }}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" role="region">
+              <div class="faq-a__inner">{{ section.settings[a_id] }}</div>
+            </div>
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Got Questions?" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "FAQ" },
+    { "type": "textarea", "id": "desc", "label": "Description", "default": "Everything you need to know about WYLL mirrors. Can't find your answer? Drop us a message." },
+    { "type": "text", "id": "button_text", "label": "Button text", "default": "Contact Us →" },
+    { "type": "url", "id": "button_url", "label": "Button URL" },
+    { "type": "text", "id": "q1", "label": "Question 1", "default": "What material are WYLL mirrors made of?" },
+    { "type": "textarea", "id": "a1", "label": "Answer 1", "default": "WYLL mirrors are decorative 2mm acrylic mirror pieces with UV print. They are lighter than glass and made for wall styling, but they are not glass mirrors. Acrylic mirror can show reflection distortion when viewed from a distance." },
+    { "type": "text", "id": "q2", "label": "Question 2", "default": "How do I hang the mirror?" },
+    { "type": "textarea", "id": "a2", "label": "Answer 2", "default": "Mounting depends on the product. Uno card mirrors include MDF board with a hanging hook on the back. Diet Coke and Razor Blade mirrors include 3M double-sided tape for wall pasting. Please install only on a clean, dry, smooth wall." },
+    { "type": "text", "id": "q3", "label": "Question 3", "default": "Do you ship across India?" },
+    { "type": "textarea", "id": "a3", "label": "Answer 3", "default": "Yes! We ship pan-India via trusted courier partners. Standard delivery takes 5–7 working days. Express options may be available at checkout depending on your location." },
+    { "type": "text", "id": "q4", "label": "Question 4", "default": "What are the size options for each mirror?" },
+    { "type": "textarea", "id": "a4", "label": "Answer 4", "default": "Diet Coke Mirror: 4×2 ft or 2×1 ft. Uno Reverse Mirror: 3×2 ft or 24×16 in. Razor Blade Mirror: 14 in, 22 in, or 30 in. All sizes available in the product page variants." },
+    { "type": "text", "id": "q5", "label": "Question 5", "default": "Can I place a custom order?" },
+    { "type": "textarea", "id": "a5", "label": "Answer 5", "default": "Absolutely! We love custom projects. You can order any shape, size, or design. DM us on Instagram @wyll.in or use our Contact page with your requirements and we will send you a quote within 24 hours." },
+    { "type": "text", "id": "q6", "label": "Question 6", "default": "Will the print fade over time?" },
+    { "type": "textarea", "id": "a6", "label": "Answer 6", "default": "WYLL mirrors use UV print for a crisp sticker output. Indoor placement and gentle cleaning help preserve the finish. Avoid prolonged direct sunlight, moisture, heat, and harsh cleaners." },
+    { "type": "text", "id": "q7", "label": "Question 7", "default": "What is the return and refund policy?" },
+    { "type": "textarea", "id": "a7", "label": "Answer 7", "default": "We accept returns within 7 days if the product arrives damaged. Simply photograph the damage and email us. We will arrange a replacement or full refund. Please note: custom orders and personalised mirrors are non-returnable." },
+    { "type": "text", "id": "q8", "label": "Question 8", "default": "How is the mirror packaged for shipping?" },
+    { "type": "textarea", "id": "a8", "label": "Answer 8", "default": "Each mirror is packed with protective layers before dispatch. Please record a clear unboxing video from the sealed package stage so any transit issue can be reviewed quickly." },
+    { "type": "text", "id": "q9", "label": "Question 9", "default": "Is free shipping available?" },
+    { "type": "textarea", "id": "a9", "label": "Answer 9", "default": "Yes! Free delivery is available on every WYLL order. No delivery charge is added at checkout." },
+    { "type": "text", "id": "q10", "label": "Question 10", "default": "Do you offer bulk or wholesale pricing?" },
+    { "type": "textarea", "id": "a10", "label": "Answer 10", "default": "Yes. If you are an interior designer, café owner, or buying 5+ pieces, contact us for wholesale pricing. We partner with many commercial clients across India." }
+  ]
+}
+{% endschema %}

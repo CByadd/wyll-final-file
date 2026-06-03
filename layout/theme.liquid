@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080415">
+  <title>{% if page_title != blank %}{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}{% else %}{{ settings.default_seo_title | default: shop.name }}{% endif %}</title>
+  {% assign seo_description = page_description | default: settings.default_seo_description %}
+  {% if seo_description %}<meta name="description" content="{{ seo_description | escape }}">{% endif %}
+  <meta property="og:site_name" content="{{ shop.name | escape }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  {% if seo_description %}<meta property="og:description" content="{{ seo_description | escape }}">{% endif %}
+  <meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% if template.name == 'product' and product %}
+    <meta property="og:image" content="{{ product.featured_image | img_url: '1200x1200' }}">
+  {% endif %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "{% if template.name == 'product' and product %}Product{% else %}Organization{% endif %}",
+      {% if template.name == 'product' and product %}
+      "name": {{ product.title | json }},
+      "description": {{ product.description | strip_html | default: seo_description | json }},
+      "image": [{% for image in product.images limit: 6 %}{{ image | img_url: '1200x1200' | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+      "brand": {"@type": "Brand", "name": {{ shop.name | json }}},
+      "material": "2mm acrylic mirror sheet with UV print",
+      "category": "Acrylic wall mirror",
+      "offers": {
+        "@type": "Offer",
+        "url": {{ canonical_url | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "price": "{{ product.selected_or_first_available_variant.price | divided_by: 100.0 }}",
+        "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
+        "itemCondition": "https://schema.org/NewCondition"
+      }
+      {% else %}
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | json }},
+      "description": {{ seo_description | json }}
+      {% endif %}
+    }
+  </script>
+  {% if settings.favicon != blank %}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | img_url: '32x32' }}">
+    <link rel="apple-touch-icon" href="{{ settings.favicon | img_url: '180x180' }}">
+  {% else %}
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080415'/%3E%3Ctext x='8' y='42' font-family='Arial Black,Arial,sans-serif' font-size='20' fill='%23C8F135'%3EWY%3C/text%3E%3Ccircle cx='51' cy='32' r='5' fill='%23C8F135'/%3E%3C/svg%3E">
+  {% endif %}
+  {{ content_for_header }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {%- style -%}
+    :root {
+      --btn-bg: {{ settings.btn_bg_color | default: '#C8F135' }};
+      --btn-text: {{ settings.btn_text_color | default: '#1A0A3C' }};
+      --btn-hover-bg: {{ settings.btn_hover_bg_color | default: '#FFFFFF' }};
+      --btn-hover-text: {{ settings.btn_hover_text_color | default: '#1A0A3C' }};
+      --btn-radius: {{ settings.btn_border_radius | default: 4 }}px;
+    }
+
+    .btn, .btn-primary, .pdp-atc, .cart-checkout-btn, .auth-submit-btn, .pcard__atc, .pcard__quick-add {
+      background-color: var(--btn-bg) !important;
+      color: var(--btn-text) !important;
+      border-radius: var(--btn-radius) !important;
+      border: 1px solid var(--btn-bg) !important;
+      transition: all 0.3s ease !important;
+    }
+    .btn:hover, .btn-primary:hover, .pdp-atc:hover, .cart-checkout-btn:hover, .auth-submit-btn:hover, .pcard__atc:hover, .pcard__quick-add:hover {
+      background-color: var(--btn-hover-bg) !important;
+      color: var(--btn-hover-text) !important;
+      border-color: var(--btn-hover-bg) !important;
+    }
+    .pdp-atc::before {
+      display: none !important;
+    }
+    .btn-outline {
+      border-radius: var(--btn-radius) !important;
+      border: 1.5px solid var(--btn-bg) !important;
+      background-color: transparent !important;
+      color: var(--btn-bg) !important;
+    }
+    .btn-outline:hover {
+      background-color: var(--btn-bg) !important;
+      color: var(--btn-text) !important;
+    }
+    .qty-wrap, .quantity-wrap, .cart-item__qty {
+      border-radius: var(--btn-radius) !important;
+    }
+
+    {% if settings.hide_all_buttons %}
+      .btn, .btn-primary, .btn-outline, .btn-ghost, .pdp-atc, .pdp-buy-now, .cart-checkout-btn, .auth-submit-btn, .pcard__atc, .pcard__quick-add {
+        display: none !important;
+      }
+    {% endif %}
+  {%- endstyle -%}
+</head>
+<body class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}">
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" role="dialog" aria-label="Search" aria-hidden="true">
+    <form class="search-overlay__form" action="/search" method="get" role="search">
+      <div class="search-overlay__wrap">
+        <input class="search-overlay__input" type="search" name="q" placeholder="Search mirrors..." autocomplete="off" autocorrect="off" data-live-search>
+        <input type="hidden" name="type" value="product">
+        <button type="button" class="search-overlay__close" data-close-search aria-label="Close">✕</button>
+      </div>
+      <div class="search-results" data-search-results>
+        <p class="search-results__hint">Type a product name, style, colour, or mirror size.</p>
+      </div>
+    </form>
+  </div>
+
+  <main id="MainContent" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav" role="navigation" aria-label="Mobile navigation">
+    <a href="/" class="mbn-item">
+      <span class="mbn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-5h5v5"/></svg></span>
+      Home
+    </a>
+    <a href="/collections/all" class="mbn-item">
+      <span class="mbn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16"/><path d="M5 10l1.4-5h11.2L19 10"/><path d="M6 10v9h12v-9"/><path d="M9 19v-5h6v5"/><path d="M8 10c0 1.4 1 2.5 2.3 2.5S12.5 11.4 12.5 10c0 1.4 1 2.5 2.3 2.5S17 11.4 17 10"/></svg></span>
+      Shop
+    </a>
+    <a href="#" class="mbn-item" data-open-search>
+      <span class="mbn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></span>
+      Search
+    </a>
+    <a href="/pages/wishlist" class="mbn-item" data-open-wishlist>
+      <span class="mbn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 1 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4Z"/></svg></span>
+      Saved
+      <span class="mbn-wishlist-badge" hidden>0</span>
+    </a>
+    <a href="/cart" class="mbn-item" data-open-cart>
+      <span class="mbn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6.1"/></svg></span>
+      Cart
+      {% if cart.item_count > 0 %}
+        <span class="mbn-cart-badge">{{ cart.item_count }}</span>
+      {% endif %}
+    </a>
+  </nav>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" aria-hidden="true"></div>
+  <aside class="cart-drawer" role="dialog" aria-label="Shopping cart">
+    <div class="cart-head">
+      <div>
+        <span class="cart-head__title">Cart</span>
+        <span class="cart-head__count">({{ cart.item_count }} item{{ cart.item_count | plural: '', 's' }})</span>
+      </div>
+      <button class="cart-close-btn" data-close-cart aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-body">
+      {% if cart.item_count == 0 %}
+        <div class="cart-empty">
+          <span class="cart-empty-icon">◻</span>
+          Your cart is empty.<br>Find your mirror below.
+        </div>
+      {% else %}
+        {% for item in cart.items %}
+          <div class="cart-item">
+            <img class="cart-item__img"
+                 src="{{ item.image | img_url: '140x176', crop: 'center' }}"
+                 alt="{{ item.title | escape }}" loading="lazy">
+            <div class="cart-item__info">
+              <p class="cart-item__name">{{ item.product.title }}</p>
+              <p class="cart-item__variant">{{ item.variant.title }}</p>
+              <p class="cart-item__price">{{ item.final_price | money }}</p>
+              <div class="cart-item__actions">
+                <div class="cart-item__qty">
+                  <button class="cart-item__qty-btn" data-action="minus" data-item-key="{{ item.key }}" data-quantity="{{ item.quantity }}">−</button>
+                  <span class="cart-item__qty-num">{{ item.quantity }}</span>
+                  <button class="cart-item__qty-btn" data-action="plus" data-item-key="{{ item.key }}" data-quantity="{{ item.quantity }}">+</button>
+                </div>
+                <button type="button" class="cart-item__save" data-move-cart-item-to-wishlist data-product-handle="{{ item.product.handle }}" data-product-title="{{ item.product.title | escape }}" data-product-url="{{ item.product.url }}" data-variant-id="{{ item.variant.id }}" data-item-key="{{ item.key }}" data-image="{{ item.image | img_url: '220x280', crop: 'center' }}" data-price="{{ item.final_price | money }}">Save for later</button>
+                <button type="button" class="cart-item__remove" data-cart-remove data-item-key="{{ item.key }}">Remove</button>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+    <div class="cart-foot">
+      <div class="cart-subtotal">
+        <span class="cart-subtotal__label">Subtotal</span>
+        <span class="cart-subtotal__val">{{ cart.total_price | money }}</span>
+      </div>
+      <p class="cart-subtotal__note">Free delivery on every order. Taxes shown at checkout.</p>
+      <a href="/checkout" class="cart-checkout-btn">Checkout →</a>
+      <button class="cart-continue" data-close-cart>← Continue Shopping</button>
+      <div class="cart-badges">
+        <span>Secure Checkout</span>
+        <span>Free Delivery</span>
+        <span>Easy Returns</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <div class="wishlist-overlay" aria-hidden="true"></div>
+  <aside class="wishlist-drawer" role="dialog" aria-label="Wishlist">
+    <div class="wishlist-head">
+      <div>
+        <span class="wishlist-head__title">Wishlist</span>
+        <span class="wishlist-head__count">(0 items)</span>
+      </div>
+      <button class="wishlist-close-btn" data-close-wishlist aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="wishlist-body" data-wishlist-drawer-items>
+      <div class="wishlist-empty">Your wishlist is empty.<br>Save mirrors you love.</div>
+    </div>
+    <div class="wishlist-foot">
+      <a href="/pages/wishlist" class="wishlist-page-link">Open wishlist page</a>
+      <a href="/collections/all" class="cart-checkout-btn">Shop Now →</a>
+    </div>
+  </aside>
+
+  {{ 'theme.js' | asset_url | script_tag }}
+</body>
+</html>

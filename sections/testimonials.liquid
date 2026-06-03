@@ -1,0 +1,119 @@
+<section class="testi-section">
+  <div class="container">
+    <div class="section-hd fade-up">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 style="color:var(--white);">{{ section.settings.heading_line_1 }}<br><span class="lime">{{ section.settings.heading_line_2 }}</span></h2>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--grey);">
+        <span style="font-family:var(--font-display);font-size:2.5rem;color:var(--lime);">{{ section.settings.rating_value }}</span> / 5 average<br>
+        <span style="color:var(--lime);">★★★★★</span> {{ section.settings.rating_text }}
+      </div>
+      <div class="testi-controls" aria-label="Testimonial controls">
+        <button type="button" data-testi-prev aria-label="Previous testimonial">‹</button>
+        <button type="button" data-testi-next aria-label="Next testimonial">›</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="testi-track-wrap">
+    <div class="testi-track">
+      {% for i in (1..6) %}
+        {% assign name_id = 'review' | append: i | append: '_name' %}
+        {% assign city_id = 'review' | append: i | append: '_city' %}
+        {% assign product_id = 'review' | append: i | append: '_product' %}
+        {% assign text_id = 'review' | append: i | append: '_text' %}
+        {% assign badge_id = 'review' | append: i | append: '_badge' %}
+        {% assign initial_id = 'review' | append: i | append: '_initial' %}
+        {% if section.settings[name_id] != blank and section.settings[text_id] != blank %}
+          <div class="tcard">
+            <div class="tcard__quote" aria-hidden="true">"</div>
+            <div class="tcard__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="tcard__text">{{ section.settings[text_id] }}</p>
+            <div class="tcard__author">
+              <div class="tcard__avatar" aria-hidden="true">{{ section.settings[initial_id] | default: section.settings[name_id] | slice: 0 }}</div>
+              <div>
+                <p class="tcard__name">{{ section.settings[name_id] }}</p>
+                <p class="tcard__detail">{{ section.settings[city_id] }} · {{ section.settings[badge_id] }}</p>
+                <span class="tcard__product">{{ section.settings[product_id] }}</span>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      {% for i in (1..6) %}
+        {% assign name_id = 'review' | append: i | append: '_name' %}
+        {% assign city_id = 'review' | append: i | append: '_city' %}
+        {% assign product_id = 'review' | append: i | append: '_product' %}
+        {% assign text_id = 'review' | append: i | append: '_text' %}
+        {% assign badge_id = 'review' | append: i | append: '_badge' %}
+        {% assign initial_id = 'review' | append: i | append: '_initial' %}
+        {% if section.settings[name_id] != blank and section.settings[text_id] != blank %}
+          <div class="tcard">
+            <div class="tcard__quote" aria-hidden="true">"</div>
+            <div class="tcard__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="tcard__text">{{ section.settings[text_id] }}</p>
+            <div class="tcard__author">
+              <div class="tcard__avatar" aria-hidden="true">{{ section.settings[initial_id] | default: section.settings[name_id] | slice: 0 }}</div>
+              <div>
+                <p class="tcard__name">{{ section.settings[name_id] }}</p>
+                <p class="tcard__detail">{{ section.settings[city_id] }} · {{ section.settings[badge_id] }}</p>
+                <span class="tcard__product">{{ section.settings[product_id] }}</span>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "text", "id": "heading_line_1", "label": "Heading line 1", "default": "WALL OF" },
+    { "type": "text", "id": "heading_line_2", "label": "Heading line 2", "default": "LOVE" },
+    { "type": "text", "id": "rating_value", "label": "Rating value", "default": "4.9" },
+    { "type": "text", "id": "rating_text", "label": "Rating text", "default": "from 500+ customers" },
+    { "type": "text", "id": "review1_name", "label": "Review 1 name", "default": "Priya S." },
+    { "type": "text", "id": "review1_city", "label": "Review 1 city", "default": "Mumbai" },
+    { "type": "text", "id": "review1_product", "label": "Review 1 product", "default": "Diet Coke Mirror" },
+    { "type": "textarea", "id": "review1_text", "label": "Review 1 text", "default": "Got the Diet Coke mirror for my apartment and literally every guest stops to take a photo. The quality is insane — looks even better in person. 10/10 WYLL!" },
+    { "type": "text", "id": "review1_initial", "label": "Review 1 initial", "default": "P" },
+    { "type": "text", "id": "review1_badge", "label": "Review 1 badge", "default": "Verified Purchase" },
+    { "type": "text", "id": "review2_name", "label": "Review 2 name", "default": "Arjun M." },
+    { "type": "text", "id": "review2_city", "label": "Review 2 city", "default": "Bengaluru" },
+    { "type": "text", "id": "review2_product", "label": "Review 2 product", "default": "Uno Reverse Mirror" },
+    { "type": "textarea", "id": "review2_text", "label": "Review 2 text", "default": "The Uno mirror in red is my room's whole vibe now. Fast delivery, packed really well, and the acrylic piece looks bold on the wall. WYLL is genuinely different." },
+    { "type": "text", "id": "review2_initial", "label": "Review 2 initial", "default": "A" },
+    { "type": "text", "id": "review2_badge", "label": "Review 2 badge", "default": "Verified Purchase" },
+    { "type": "text", "id": "review3_name", "label": "Review 3 name", "default": "Riya K." },
+    { "type": "text", "id": "review3_city", "label": "Review 3 city", "default": "Delhi" },
+    { "type": "text", "id": "review3_product", "label": "Review 3 product", "default": "Custom Order" },
+    { "type": "textarea", "id": "review3_text", "label": "Review 3 text", "default": "Ordered a custom shape for my studio — team was so helpful. The UV print looked clean and the piece arrived well packed. Already eyeing the razor blade mirror!" },
+    { "type": "text", "id": "review3_initial", "label": "Review 3 initial", "default": "R" },
+    { "type": "text", "id": "review3_badge", "label": "Review 3 badge", "default": "Verified Purchase" },
+    { "type": "text", "id": "review4_name", "label": "Review 4 name", "default": "Meera T." },
+    { "type": "text", "id": "review4_city", "label": "Review 4 city", "default": "Chennai" },
+    { "type": "text", "id": "review4_product", "label": "Review 4 product", "default": "Razor Blade Mirror" },
+    { "type": "textarea", "id": "review4_text", "label": "Review 4 text", "default": "Sharp, minimalist, perfect for my aesthetic. My followers always ask about it when I post. Love that it's made in India too." },
+    { "type": "text", "id": "review4_initial", "label": "Review 4 initial", "default": "M" },
+    { "type": "text", "id": "review4_badge", "label": "Review 4 badge", "default": "Verified Purchase" },
+    { "type": "text", "id": "review5_name", "label": "Review 5 name", "default": "Siddharth V." },
+    { "type": "text", "id": "review5_city", "label": "Review 5 city", "default": "Hyderabad" },
+    { "type": "text", "id": "review5_product", "label": "Review 5 product", "default": "Diet Coke Mirror" },
+    { "type": "textarea", "id": "review5_text", "label": "Review 5 text", "default": "Bought this as a gift for my girlfriend and she absolutely loves it. The packaging was thoughtful and the mirror quality is top tier. A+" },
+    { "type": "text", "id": "review5_initial", "label": "Review 5 initial", "default": "S" },
+    { "type": "text", "id": "review5_badge", "label": "Review 5 badge", "default": "Verified Purchase" },
+    { "type": "text", "id": "review6_name", "label": "Review 6 name", "default": "Ananya R." },
+    { "type": "text", "id": "review6_city", "label": "Review 6 city", "default": "Pune" },
+    { "type": "text", "id": "review6_product", "label": "Review 6 product", "default": "Uno Reverse Mirror" },
+    { "type": "textarea", "id": "review6_text", "label": "Review 6 text", "default": "Three mirrors later and WYLL never disappoints. Fast, quality, and the designs are genuinely iconic. My friends all want one now." },
+    { "type": "text", "id": "review6_initial", "label": "Review 6 initial", "default": "A" },
+    { "type": "text", "id": "review6_badge", "label": "Review 6 badge", "default": "Repeat Customer" }
+  ]
+}
+{% endschema %}

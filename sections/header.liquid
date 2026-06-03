@@ -1,0 +1,269 @@
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+
+    <!-- Logo -->
+    <a href="/" class="header-logo" aria-label="{{ shop.name }} home">
+      {% if section.settings.logo_image != blank %}
+        <img class="header-logo__image" src="{{ section.settings.logo_image | img_url: '240x' }}" alt="{{ shop.name | escape }}" loading="eager">
+      {% endif %}
+      {% if section.settings.show_logo_text or section.settings.logo_image == blank %}
+        <span class="header-logo__text">{{ section.settings.logo_text }}</span>
+        <span class="header-logo__dot" aria-hidden="true"></span>
+      {% endif %}
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav" role="navigation" aria-label="Main navigation">
+      {% assign main_menu = section.settings.main_menu %}
+      {% if main_menu != blank and main_menu.links.size > 0 %}
+        {% for link in main_menu.links %}
+          {% assign normalized_title = link.title | downcase | strip %}
+          {% if normalized_title == 'new drops' or normalized_title == 'our story' %}
+            {% continue %}
+          {% endif %}
+          {% if normalized_title == 'shop' %}
+            <div class="header-nav__item">
+              <a href="/collections/all" class="header-nav__link">Shop Now</a>
+            </div>
+            {% continue %}
+          {% endif %}
+          <div class="header-nav__item">
+            <a href="{{ link.url }}" class="header-nav__link">
+              {{ link.title }}
+              {% if link.links.size > 0 %}
+                <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg>
+              {% endif %}
+            </a>
+            {% if link.links.size > 0 %}
+              <div class="header-dropdown">
+                {% for child_link in link.links %}
+                  <a href="{{ child_link.url }}" class="header-dropdown__link">{{ child_link.title }}</a>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+      <div class="header-nav__item">
+        <a href="/collections/all" class="header-nav__link">Shop Now</a>
+      </div>
+      <div class="header-nav__item">
+        <a href="/pages/contact" class="header-nav__link">Contact</a>
+      </div>
+      {% endif %}
+    </nav>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      <button class="header-action-btn" data-open-search aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
+      <a href="{% if customer %}/account{% elsif section.settings.enable_auth_modal %}#auth-modal{% else %}/account/login{% endif %}" class="header-action-btn" {% if section.settings.enable_auth_modal and customer == nil %}data-open-auth{% endif %} aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <button class="header-action-btn" data-open-wishlist aria-label="Open wishlist" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <span class="wishlist-badge" hidden>0</span>
+      </button>
+      <button class="header-action-btn" data-open-cart aria-label="Open cart" style="position:relative;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        {% if cart.item_count > 0 %}
+          <span class="cart-badge">{{ cart.item_count }}</span>
+        {% endif %}
+      </button>
+      <!-- Mobile Menu Toggle -->
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="MobileDrawer">
+  <div class="mobile-drawer__overlay"></div>
+  <div class="mobile-drawer__panel">
+    <div class="mobile-drawer__head">
+      <span class="mobile-drawer__logo">{{ section.settings.logo_text }}</span>
+      <button class="mobile-drawer__close" data-close-drawer aria-label="Close menu">✕</button>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      {% assign mobile_menu = section.settings.mobile_menu %}
+      {% if mobile_menu == blank %}
+        {% assign mobile_menu = section.settings.main_menu %}
+      {% endif %}
+      {% if mobile_menu != blank and mobile_menu.links.size > 0 %}
+        {% for link in mobile_menu.links %}
+          {% assign normalized_title = link.title | downcase | strip %}
+          {% if normalized_title == 'new drops' or normalized_title == 'our story' %}
+            {% continue %}
+          {% endif %}
+          {% if normalized_title == 'shop' %}
+            <div class="mobile-nav__item">
+              <a href="/collections/all" class="mobile-nav__link">Shop Now</a>
+            </div>
+            {% continue %}
+          {% endif %}
+          <div class="mobile-nav__item">
+            <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
+            {% if link.links.size > 0 %}
+              <div class="mobile-nav__sub {% if forloop.first %}open{% endif %}">
+                {% for child_link in link.links %}
+                  <a href="{{ child_link.url }}" class="mobile-nav__sub-link">{{ child_link.title }}</a>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% else %}
+      <div class="mobile-nav__item">
+        <a href="/collections/all" class="mobile-nav__link">Shop Now</a>
+      </div>
+      <div class="mobile-nav__item">
+        <a href="/pages/contact" class="mobile-nav__link">Contact</a>
+      </div>
+      {% endif %}
+    </nav>
+    <div class="mobile-drawer__foot">
+      <a href="{% if customer %}/account{% elsif section.settings.enable_auth_modal %}#auth-modal{% else %}/account/login{% endif %}" class="btn btn-ghost btn-full" {% if section.settings.enable_auth_modal and customer == nil %}data-open-auth{% endif %}>My Account</a>
+      <a href="/cart" class="btn btn-primary btn-full" data-open-cart>
+        View Cart
+        {% if cart.item_count > 0 %}({{ cart.item_count }}){% endif %}
+      </a>
+    </div>
+  </div>
+</div>
+
+{% if section.settings.enable_auth_modal %}
+<!-- Auth (Login/Signup) Modal Custom Styles -->
+{%- style -%}
+  #AuthOverlay {
+    z-index: 400;
+  }
+  #AuthModal {
+    z-index: 401;
+    background-color: {{ section.settings.auth_bg_color | default: '#0d0622' }};
+    border-color: {{ section.settings.auth_border_color | default: 'rgba(200, 241, 53, 0.22)' }};
+    color: {{ section.settings.auth_text_color | default: '#ffffff' }};
+  }
+  #AuthModal .auth-modal__title {
+    color: {{ section.settings.auth_text_color | default: '#ffffff' }};
+  }
+  #AuthModal .auth-modal__subtitle {
+    color: {{ section.settings.auth_text_color | default: '#ffffff' }};
+    opacity: 0.75;
+  }
+  #AuthModal .auth-modal__close {
+    border-color: {{ section.settings.auth_border_color | default: 'rgba(200, 241, 53, 0.22)' }};
+    color: {{ section.settings.auth_accent_color | default: '#c8f135' }};
+    background: rgba(200, 241, 53, 0.06);
+  }
+  #AuthModal .auth-modal__close:hover {
+    background-color: {{ section.settings.auth_accent_color | default: '#c8f135' }};
+    color: {{ section.settings.auth_bg_color | default: '#0d0622' }};
+  }
+  #AuthModal input {
+    border-color: {{ section.settings.auth_border_color | default: 'rgba(200, 241, 53, 0.22)' }};
+    color: {{ section.settings.auth_text_color | default: '#ffffff' }};
+  }
+  #AuthModal input:focus {
+    border-color: {{ section.settings.auth_accent_color | default: '#c8f135' }};
+  }
+  #AuthModal .auth-submit-btn {
+    background-color: {{ section.settings.auth_accent_color | default: '#c8f135' }};
+    color: {{ section.settings.auth_bg_color | default: '#0d0622' }};
+  }
+  #AuthModal .auth-switch-btn {
+    color: {{ section.settings.auth_accent_color | default: '#c8f135' }};
+  }
+  #AuthModal .auth-switch-btn:hover {
+    color: {{ section.settings.auth_text_color | default: '#ffffff' }};
+  }
+{%- endstyle -%}
+
+<!-- Auth (Login/Signup) Modal -->
+<div class="auth-overlay" id="AuthOverlay" aria-hidden="true"></div>
+<aside class="auth-modal" id="AuthModal" role="dialog" aria-label="Sign In or Sign Up"
+       data-login-title="{{ section.settings.auth_login_title | default: 'WELCOME' | escape }}"
+       data-signup-title="{{ section.settings.auth_signup_title | default: 'JOIN WYLL' | escape }}">
+  <div class="auth-modal__head">
+    <span class="auth-modal__title" id="AuthModalTitle">{{ section.settings.auth_login_title | default: 'WELCOME' }}</span>
+    <button class="auth-modal__close" id="CloseAuthModal" aria-label="Close modal">✕</button>
+  </div>
+  
+  <div class="auth-modal__body">
+    <!-- Login Form -->
+    <div class="auth-tab-content active" id="AuthTabLogin">
+      <p class="auth-modal__subtitle">{{ section.settings.auth_login_subtitle | default: 'Sign in to view orders, manage addresses, and checkout faster.' }}</p>
+      {% form 'customer_login', id: 'modal_customer_login' %}
+        {{ form.errors | default_errors }}
+        <div class="input-group">
+          <label for="ModalLoginEmail">Email</label>
+          <input type="email" id="ModalLoginEmail" name="customer[email]" autocomplete="email" required placeholder="Enter your email">
+        </div>
+        <div class="input-group">
+          <label for="ModalLoginPassword">Password</label>
+          <input type="password" id="ModalLoginPassword" name="customer[password]" autocomplete="current-password" required placeholder="Enter your password">
+        </div>
+        <button class="pdp-atc auth-submit-btn" type="submit"><span>Sign In</span></button>
+      {% endform %}
+      <div class="auth-modal__switch">
+        <span>New to WYLL?</span> <button type="button" class="auth-switch-btn" id="SwitchToSignup">Create an account</button>
+      </div>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="auth-tab-content" id="AuthTabSignup">
+      <p class="auth-modal__subtitle">{{ section.settings.auth_signup_subtitle | default: 'Join WYLL for order history, saved details, and more.' }}</p>
+      {% form 'create_customer', id: 'modal_customer_register' %}
+        {{ form.errors | default_errors }}
+        <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px;">
+          <div class="input-group" style="margin-bottom: 0;">
+            <label for="ModalRegisterFirstName">First Name</label>
+            <input type="text" id="ModalRegisterFirstName" name="customer[first_name]" autocomplete="given-name" placeholder="First name">
+          </div>
+          <div class="input-group" style="margin-bottom: 0;">
+            <label for="ModalRegisterLastName">Last Name</label>
+            <input type="text" id="ModalRegisterLastName" name="customer[last_name]" autocomplete="family-name" placeholder="Last name">
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="ModalRegisterEmail">Email</label>
+          <input type="email" id="ModalRegisterEmail" name="customer[email]" autocomplete="email" required placeholder="Enter your email">
+        </div>
+        <div class="input-group">
+          <label for="ModalRegisterPassword">Password</label>
+          <input type="password" id="ModalRegisterPassword" name="customer[password]" autocomplete="new-password" required placeholder="Create a password">
+        </div>
+        <button class="pdp-atc auth-submit-btn" type="submit"><span>Create Account</span></button>
+      {% endform %}
+      <div class="auth-modal__switch">
+        <span>Already have an account?</span> <button type="button" class="auth-switch-btn" id="SwitchToLogin">Sign In</button>
+      </div>
+    </div>
+  </div>
+</aside>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "text", "id": "logo_text", "label": "Logo text", "default": "WYLL." },
+    { "type": "image_picker", "id": "logo_image", "label": "Logo image" },
+    { "type": "checkbox", "id": "show_logo_text", "label": "Show logo wording", "default": true },
+    { "type": "link_list", "id": "main_menu", "label": "Desktop menu" },
+    { "type": "link_list", "id": "mobile_menu", "label": "Mobile menu" },
+    { "type": "header", "content": "Auth Modal Customization" },
+    { "type": "checkbox", "id": "enable_auth_modal", "label": "Enable Auth Modal", "default": true },
+    { "type": "text", "id": "auth_login_title", "label": "Login Title", "default": "WELCOME" },
+    { "type": "textarea", "id": "auth_login_subtitle", "label": "Login Subtitle", "default": "Sign in to view orders, manage addresses, and checkout faster." },
+    { "type": "text", "id": "auth_signup_title", "label": "Signup Title", "default": "JOIN WYLL" },
+    { "type": "textarea", "id": "auth_signup_subtitle", "label": "Signup Subtitle", "default": "Join WYLL for order history, saved details, and more." },
+    { "type": "color", "id": "auth_bg_color", "label": "Modal Background Color", "default": "#0d0622" },
+    { "type": "color", "id": "auth_border_color", "label": "Modal Border Color", "default": "#c8f135" },
+    { "type": "color", "id": "auth_text_color", "label": "Modal Text Color", "default": "#ffffff" },
+    { "type": "color", "id": "auth_accent_color", "label": "Modal Accent/Button Color", "default": "#c8f135" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,347 @@
+<div class="pdp">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav class="pdp-info__breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="/collections/all">Mirrors</a>
+      <span aria-hidden="true">›</span>
+      <span>{{ product.title }}</span>
+    </nav>
+
+    <div class="pdp-layout">
+
+      <!-- GALLERY -->
+      <div class="pdp-gallery">
+        <div class="pdp-gallery__main">
+          {% if product.featured_image %}
+            <img class="pdp-gallery__main-img" id="MainProductImage"
+                 src="{{ product.featured_image | img_url: '900x900', crop: 'center' }}"
+                 alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                 loading="eager">
+          {% else %}
+            <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:3rem;color:rgba(200,241,53,.15);">
+              {{ product.title }}
+            </div>
+          {% endif %}
+          {% if product.images.size > 1 %}
+            <button class="pdp-gallery__nav pdp-gallery__nav--prev" type="button" data-gallery-prev aria-label="Previous product image">‹</button>
+            <button class="pdp-gallery__nav pdp-gallery__nav--next" type="button" data-gallery-next aria-label="Next product image">›</button>
+          {% endif %}
+          {% if product.available == false %}
+            <div class="pdp-gallery__badge">Sold Out</div>
+          {% elsif product.compare_at_price > product.price %}
+            <div class="pdp-gallery__badge">On Sale</div>
+          {% else %}
+            <div class="pdp-gallery__badge">In Stock</div>
+          {% endif %}
+          <button class="pdp-gallery__zoom" type="button" aria-label="Zoom image" title="Zoom">⊕</button>
+        </div>
+
+        {% if product.images.size > 1 %}
+          <div class="pdp-gallery__thumbs">
+            {% for image in product.images limit: 5 %}
+              <div class="pdp-gallery__thumb {% if forloop.first %}active{% endif %}" tabindex="0" role="button" aria-label="View image {{ forloop.index }}" data-full-image="{{ image | img_url: '1200x1200', crop: 'center' }}" data-image-alt="{{ image.alt | default: product.title | escape }}">
+                <img src="{{ image | img_url: '160x160', crop: 'center' }}" alt="{{ image.alt | escape }}" loading="lazy">
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- INFO -->
+      <div class="pdp-info">
+        <p class="pdp-info__category eyebrow">
+          {{ product.type | default: 'Acrylic Mirror' }}
+        </p>
+        <h1 class="pdp-info__title">{{ product.title }}</h1>
+
+        <div class="pdp-price-row">
+          <span class="pdp-price" id="ProductPrice">{{ product.price | money }}</span>
+          {% if product.compare_at_price > product.price %}
+            <span class="pdp-compare">{{ product.compare_at_price | money }}</span>
+            <span class="pdp-saving">
+              SAVE {{ product.compare_at_price | minus: product.price | money }}
+            </span>
+          {% endif %}
+        </div>
+        <p class="pdp-emi">{{ section.settings.emi_text_before }} <span>₹{{ product.price | divided_by: 3 | money_without_currency }}/mo</span> {{ section.settings.emi_text_after }}</p>
+
+        <div class="pdp-divider"></div>
+
+        {% unless product.description == blank %}
+          <div class="pdp-desc">{{ product.description | strip_html | truncate: 240 }}</div>
+        {% endunless %}
+
+        <!-- FORM -->
+        {% form 'product', product, id: 'ProductForm', novalidate: true %}
+
+          {% for option in product.options_with_values %}
+            <div class="pdp-option">
+              <div class="pdp-option__label">
+                {{ option.name }}:&nbsp;<strong>{{ option.values.first }}</strong>
+              </div>
+              <div class="pdp-option__values">
+                {% if option.name == 'Color' or option.name == 'Colour' %}
+                  {% for value in option.values %}
+                    {%- assign col_lc = value | downcase -%}
+                    {%- assign bg = '#888' -%}
+                    {%- if col_lc == 'red' %}{%- assign bg = '#CC2222' -%}{%- endif -%}
+                    {%- if col_lc == 'blue' %}{%- assign bg = '#2244CC' -%}{%- endif -%}
+                    {%- if col_lc == 'green' %}{%- assign bg = '#22AA44' -%}{%- endif -%}
+                    {%- if col_lc == 'yellow' %}{%- assign bg = '#CCAA22' -%}{%- endif -%}
+                    {%- if col_lc == 'black' %}{%- assign bg = '#111111' -%}{%- endif -%}
+                    {%- if col_lc == 'white' %}{%- assign bg = '#EEEEEE' -%}{%- endif -%}
+                    {%- if col_lc == 'silver' or col_lc == 'mirror' %}{%- assign bg = '#C0C0C8' -%}{%- endif -%}
+                    <div class="color-swatch {% if forloop.first %}active{% endif %}"
+                         style="background:{{ bg }};"
+                         data-value="{{ value | escape }}"
+                         data-option-position="{{ option.position }}"
+                         title="{{ value }}"
+                         role="radio"
+                         aria-label="{{ value }}"
+                         tabindex="0"></div>
+                  {% endfor %}
+                {% else %}
+                  {% for value in option.values %}
+                    <button type="button"
+                            class="opt-btn {% if forloop.first %}active{% endif %}"
+                            data-option-position="{{ option.position }}"
+                            data-value="{{ value | escape }}">
+                      {{ value }}
+                    </button>
+                  {% endfor %}
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+
+          <input type="hidden" name="id" id="ProductVariantId" value="{{ product.selected_or_first_available_variant.id }}">
+
+          <div class="pdp-qty-atc">
+            <div class="qty-wrap" role="group" aria-label="Quantity">
+              <button type="button" class="qty-btn" data-action="minus" aria-label="Decrease quantity">−</button>
+              <input class="qty-inp" type="number" name="quantity" value="1" min="1" max="10" aria-label="Quantity">
+              <button type="button" class="qty-btn" data-action="plus" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="submit" class="pdp-atc"
+                    data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                    {% unless product.available %}disabled{% endunless %}>
+              <span>{% if product.available %}Add to Cart{% else %}Sold Out{% endif %}</span>
+            </button>
+          </div>
+
+          {% if section.settings.show_buy_now %}
+            <button type="button" class="pdp-buy-now"
+                    data-buy-now
+                    data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                    {% unless product.available %}disabled{% endunless %}>
+              Buy Now — {{ product.price | money }}
+            </button>
+          {% endif %}
+
+          {% if section.settings.show_wishlist_btn %}
+            <button type="button" class="pdp-wishlist pcard__wishlist"
+                    aria-label="Add {{ product.title | escape }} to favourites"
+                    data-product-handle="{{ product.handle }}"
+                    data-product-title="{{ product.title | escape }}"
+                    data-product-url="{{ product.url }}"
+                    data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                    data-image="{% if product.featured_image %}{{ product.featured_image | img_url: '220x280', crop: 'center' }}{% endif %}"
+                    data-price="{{ product.price | money }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+              <span>Save to Wishlist</span>
+            </button>
+          {% endif %}
+
+        {% endform %}
+
+        <script type="application/json" id="ProductVariantsJson">
+          {{ product.variants | json }}
+        </script>
+
+        <!-- Trust Badges -->
+        <div class="pdp-trust">
+          <div class="pdp-trust-item">
+            <span class="pdp-trust-icon">🚚</span>
+            <div>
+              <p class="pdp-trust-label">{{ section.settings.trust_1_title }}</p>
+              <p class="pdp-trust-val">{{ section.settings.trust_1_text }}</p>
+            </div>
+          </div>
+          <div class="pdp-trust-item">
+            <span class="pdp-trust-icon">↩️</span>
+            <div>
+              <p class="pdp-trust-label">{{ section.settings.trust_2_title }}</p>
+              <p class="pdp-trust-val">{{ section.settings.trust_2_text }}</p>
+            </div>
+          </div>
+          <div class="pdp-trust-item">
+            <span class="pdp-trust-icon">🔒</span>
+            <div>
+              <p class="pdp-trust-label">{{ section.settings.trust_3_title }}</p>
+              <p class="pdp-trust-val">{{ section.settings.trust_3_text }}</p>
+            </div>
+          </div>
+          <div class="pdp-trust-item">
+            <span class="pdp-trust-icon">🇮🇳</span>
+            <div>
+              <p class="pdp-trust-label">{{ section.settings.trust_4_title }}</p>
+              <p class="pdp-trust-val">{{ section.settings.trust_4_text }}</p>
+            </div>
+          </div>
+          <div class="pdp-trust-item pdp-trust-item--wide">
+            <span class="pdp-trust-icon">₹0</span>
+            <div>
+              <p class="pdp-trust-label">Free Delivery</p>
+              <p class="pdp-trust-val">No delivery charges on any order</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Tabs -->
+        <div class="pdp-tabs">
+          <div class="pdp-tabs__nav" role="tablist">
+            <button class="pdp-tab-btn active" data-panel="tab-desc" role="tab" aria-selected="true">{{ section.settings.tab_desc_label }}</button>
+            <button class="pdp-tab-btn" data-panel="tab-specs" role="tab" aria-selected="false">{{ section.settings.tab_specs_label }}</button>
+            <button class="pdp-tab-btn" data-panel="tab-ship" role="tab" aria-selected="false">{{ section.settings.tab_shipping_label }}</button>
+            <button class="pdp-tab-btn" data-panel="tab-care" role="tab" aria-selected="false">{{ section.settings.tab_care_label }}</button>
+          </div>
+          <div id="tab-desc" class="pdp-tab-panel active" role="tabpanel">
+            {{ product.description }}
+          </div>
+          <div id="tab-specs" class="pdp-tab-panel" role="tabpanel">
+            {{ section.settings.specifications }}
+          </div>
+          <div id="tab-ship" class="pdp-tab-panel" role="tabpanel">
+            {{ section.settings.shipping_text }}
+          </div>
+          <div id="tab-care" class="pdp-tab-panel" role="tabpanel">
+            {{ section.settings.care_text }}
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pdp-layout -->
+
+    <!-- Global Trust Section -->
+    <div class="pdp-global-trust fade-up">
+      <h3 class="pdp-global-trust__title">{{ section.settings.global_trust_title }}</h3>
+      <div class="pdp-trust-grid">
+        <div class="gtrust-item">
+          <span class="gtrust-icon">⭐</span>
+          <span class="gtrust-label">4.9/5 Rating</span>
+          <span class="gtrust-sub">From 500+ verified buyers across India</span>
+        </div>
+        <div class="gtrust-item">
+          <span class="gtrust-icon">🔒</span>
+          <span class="gtrust-label">SSL Secured</span>
+          <span class="gtrust-sub">Your data is always safe with us</span>
+        </div>
+        <div class="gtrust-item">
+          <span class="gtrust-icon">↩️</span>
+          <span class="gtrust-label">7-Day Returns</span>
+          <span class="gtrust-sub">Not happy? We make it right, no questions</span>
+        </div>
+        <div class="gtrust-item">
+          <span class="gtrust-icon">🚚</span>
+          <span class="gtrust-label">Pan-India Shipping</span>
+          <span class="gtrust-sub">Delivered to your door in 5–7 days</span>
+        </div>
+        <div class="gtrust-item">
+          <span class="gtrust-icon">💬</span>
+          <span class="gtrust-label">24h Support</span>
+          <span class="gtrust-sub">We reply within 24 hours, always</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="pdp-zoom-modal" aria-hidden="true">
+  <div class="pdp-zoom-modal__stage">
+    <button class="pdp-zoom-modal__close" type="button" aria-label="Close zoom">Close</button>
+    <button class="pdp-zoom-modal__nav pdp-zoom-modal__nav--prev" type="button" data-zoom-prev aria-label="Previous image">‹</button>
+    <img class="pdp-zoom-modal__img" src="" alt="">
+    <button class="pdp-zoom-modal__nav pdp-zoom-modal__nav--next" type="button" data-zoom-next aria-label="Next image">›</button>
+    <div class="pdp-zoom-modal__controls" aria-label="Zoom controls">
+      <button type="button" data-zoom-out aria-label="Zoom out">−</button>
+      <button type="button" data-zoom-reset aria-label="Reset zoom">100%</button>
+      <button type="button" data-zoom-in aria-label="Zoom in">+</button>
+    </div>
+  </div>
+</div>
+
+<!-- Related Products -->
+{% assign related_collection = product.collections.first %}
+{% if related_collection != blank and related_collection.products_count > 1 %}
+<section class="collection-section" style="border-top:1px solid rgba(200,241,53,.08);">
+  <div class="container">
+    <div class="section-hd">
+      <div>
+        <p class="eyebrow">You Might Also Like</p>
+        <h2 style="color:var(--white);">MORE DROPS</h2>
+      </div>
+    </div>
+    <div class="product-grid">
+      {% for rec_product in related_collection.products limit: 4 %}
+        {% if rec_product.id == product.id %}
+          {% continue %}
+        {% endif %}
+        <article class="pcard fade-up">
+          <div class="pcard__img-wrap">
+            {% if rec_product.featured_image %}
+              <img class="pcard__img" src="{{ rec_product.featured_image | img_url: '600x800', crop: 'center' }}" {% if rec_product.images.size > 1 %}data-hover-image="{{ rec_product.images[1] | img_url: '600x800', crop: 'center' }}"{% endif %} alt="{{ rec_product.title | escape }}" loading="lazy">
+            {% else %}
+              <div class="pcard__img-placeholder">{{ rec_product.title }}</div>
+            {% endif %}
+            <div class="pcard__overlay">
+              <button class="pcard__quick-add" data-variant-id="{{ rec_product.first_available_variant.id }}">+ Quick Add</button>
+            </div>
+          </div>
+          <div class="pcard__body">
+            <p class="pcard__brand">WYLL.</p>
+            <h3 class="pcard__name">{{ rec_product.title }}</h3>
+            <div class="pcard__price-row">
+              <span class="pcard__price">{{ rec_product.price | money }}</span>
+            </div>
+            <a href="{{ rec_product.url }}" class="pcard__atc">View Mirror →</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product page",
+  "settings": [
+    { "type": "checkbox", "id": "show_buy_now", "label": "Show Buy Now Button", "default": true },
+    { "type": "checkbox", "id": "show_wishlist_btn", "label": "Show Wishlist Button", "default": true },
+    { "type": "text", "id": "emi_text_before", "label": "EMI text before price", "default": "Or from" },
+    { "type": "text", "id": "emi_text_after", "label": "EMI text after price", "default": "with 0% EMI · No-cost EMI available" },
+    { "type": "text", "id": "trust_1_title", "label": "Trust 1 title", "default": "Pan-India Shipping" },
+    { "type": "text", "id": "trust_1_text", "label": "Trust 1 text", "default": "Shipping available across India" },
+    { "type": "text", "id": "trust_2_title", "label": "Trust 2 title", "default": "Protective Packing" },
+    { "type": "text", "id": "trust_2_text", "label": "Trust 2 text", "default": "Layered protective packaging" },
+    { "type": "text", "id": "trust_3_title", "label": "Trust 3 title", "default": "Secure Checkout" },
+    { "type": "text", "id": "trust_3_text", "label": "Trust 3 text", "default": "SSL encrypted payments" },
+    { "type": "text", "id": "trust_4_title", "label": "Trust 4 title", "default": "Support" },
+    { "type": "text", "id": "trust_4_text", "label": "Trust 4 text", "default": "Help before and after order" },
+    { "type": "text", "id": "tab_desc_label", "label": "Description tab label", "default": "Description" },
+    { "type": "text", "id": "tab_specs_label", "label": "Specifications tab label", "default": "Specifications" },
+    { "type": "text", "id": "tab_shipping_label", "label": "Shipping tab label", "default": "Shipping" },
+    { "type": "text", "id": "tab_care_label", "label": "Care tab label", "default": "Care" },
+    { "type": "richtext", "id": "specifications", "label": "Specifications", "default": "<p>2mm acrylic mirror sheet with UV print. Uno card mirrors include MDF board with a hanging hook on the back. Diet Coke and Razor Blade mirrors include 3M double-sided tape for wall pasting.</p>" },
+    { "type": "richtext", "id": "shipping_text", "label": "Shipping information", "default": "<p>Shipping is available all over India. Orders are packed with protective layers and usually dispatch within 2 working days. Tracking is shared by SMS or email once shipped.</p>" },
+    { "type": "richtext", "id": "care_text", "label": "Care information", "default": "<p>This is a decorative acrylic mirror, not a glass mirror. Acrylic mirror can show reflection distortion when viewed from a distance. Clean gently with a dry or slightly damp microfibre cloth. Avoid abrasive cleaners, acetone, alcohol sprays, heat, and rough handling.</p>" },
+    { "type": "text", "id": "global_trust_title", "label": "Trust section title", "default": "YOU'RE IN GOOD HANDS" }
+  ],
+  "presets": [
+    { "name": "Product page" }
+  ]
+}
+{% endschema %}

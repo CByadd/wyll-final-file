@@ -1,0 +1,20 @@
+<div class="marquee-div" aria-hidden="true">
+  <div class="marquee-div__track">
+    {% for i in (1..section.settings.repeat_count) %}
+      <span class="marquee-div__item">{{ section.settings.text_1 }} <b>◆</b> {{ section.settings.text_2 }} <b>◆</b> {{ section.settings.text_3 }} <b>◆</b> {{ section.settings.text_4 }} <b>◆</b> {{ section.settings.text_5 }} <b>◆</b></span>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Marquee Divider",
+  "settings": [
+    { "type": "text", "id": "text_1", "label": "Text 1", "default": "WYLL" },
+    { "type": "text", "id": "text_2", "label": "Text 2", "default": "ACRYLIC MIRRORS" },
+    { "type": "text", "id": "text_3", "label": "Text 3", "default": "MADE IN INDIA" },
+    { "type": "text", "id": "text_4", "label": "Text 4", "default": "POP CULTURE ART" },
+    { "type": "text", "id": "text_5", "label": "Text 5", "default": "SHIPS PAN-INDIA" },
+    { "type": "range", "id": "repeat_count", "label": "Repeat count", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ]
+}
+{% endschema %}

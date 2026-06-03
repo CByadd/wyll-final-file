@@ -1,0 +1,94 @@
+<section class="reel-section reel-section--editor">
+  <div class="container">
+    <div class="section-hd fade-up">
+      <div>
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="section-hd__title">{{ section.settings.heading }}</h2>
+      </div>
+      {% if section.settings.follow_url != blank %}
+        <a href="{{ section.settings.follow_url }}" target="_blank" rel="noopener" class="btn btn-outline">{{ section.settings.follow_text }}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="customer-reels" style="--reel-count:{{ section.blocks.size | at_least: 1 }};">
+    {% for block in section.blocks %}
+      <article class="customer-reel fade-up" {{ block.shopify_attributes }}>
+        {% if block.settings.video != blank %}
+          {{ block.settings.video | video_tag: class: 'customer-reel__media', autoplay: true, muted: true, loop: true, playsinline: true, image_size: '700x1100' }}
+        {% elsif block.settings.video_url != blank %}
+          <video class="customer-reel__media" autoplay muted loop playsinline preload="metadata"{% if block.settings.poster != blank %} poster="{{ block.settings.poster | img_url: '700x1100', crop: 'center' }}"{% endif %}>
+            <source src="{{ block.settings.video_url }}">
+          </video>
+        {% elsif block.settings.poster != blank %}
+          <img class="customer-reel__media" src="{{ block.settings.poster | img_url: '700x1100', crop: 'center' }}" alt="{{ block.settings.name | escape }}" loading="lazy">
+        {% else %}
+          <div class="customer-reel__placeholder">
+            <span>▶</span>
+            <small>Upload reel</small>
+          </div>
+        {% endif %}
+        <button class="customer-reel__sound" type="button" aria-label="Play sound">Sound</button>
+        {% if block.settings.link_url != blank %}
+          <a class="customer-reel__link" href="{{ block.settings.link_url }}" target="_blank" rel="noopener" aria-label="Open {{ block.settings.name | escape }} reel">View reel</a>
+        {% endif %}
+        <div class="customer-reel__meta">
+          <p>{{ block.settings.name }}</p>
+          {% if block.settings.caption != blank %}<span>{{ block.settings.caption }}</span>{% endif %}
+        </div>
+      </article>
+    {% else %}
+      {% assign names = "Shruti Haasan,R. Ashwin,Mithila Palkar,Kalidas Jayaram,Bengaluru FC" | split: "," %}
+      {% for name in names %}
+        <article class="customer-reel fade-up">
+          <div class="customer-reel__placeholder">
+            <span>▶</span>
+            <small>Customer reel</small>
+          </div>
+          <div class="customer-reel__meta">
+            <p>{{ name }}</p>
+            <span>Real wall. Real WYLL.</span>
+          </div>
+        </article>
+      {% endfor %}
+    {% endfor %}
+  </div>
+
+  {% if section.settings.bottom_cta_text != blank %}
+    <div class="reel-section__cta fade-up">
+      <a href="{{ section.settings.follow_url | default: '/pages/contact' }}" {% if section.settings.follow_url != blank %}target="_blank" rel="noopener"{% endif %} class="btn btn-ghost">
+        {{ section.settings.bottom_cta_text }}
+      </a>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Customer reel section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Real People, Real Walls" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Real People, Real Walls" },
+    { "type": "url", "id": "follow_url", "label": "Instagram / CTA URL" },
+    { "type": "text", "id": "follow_text", "label": "Top button text", "default": "Follow @wyll.store" },
+    { "type": "text", "id": "bottom_cta_text", "label": "Bottom CTA text", "default": "Tag @wyll.store to get featured" }
+  ],
+  "blocks": [
+    {
+      "type": "reel",
+      "name": "Customer reel",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Upload reel video" },
+        { "type": "image_picker", "id": "poster", "label": "Fallback poster / image" },
+        { "type": "url", "id": "video_url", "label": "Optional external video file URL" },
+        { "type": "text", "id": "name", "label": "Customer name", "default": "WYLL Customer" },
+        { "type": "text", "id": "caption", "label": "Caption", "default": "Real wall. Real WYLL." },
+        { "type": "url", "id": "link_url", "label": "Reel link" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Customer reel section", "blocks": [{ "type": "reel" }, { "type": "reel" }, { "type": "reel" }, { "type": "reel" }, { "type": "reel" }] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,88 @@
+<div style="padding-top:calc(var(--header-h) + 37px);">
+  <div class="collection-header" style="padding:clamp(48px,6vw,80px) 0 clamp(32px,4vw,48px);text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 100% at 50% 0%,rgba(45,18,96,.5) 0%,transparent 70%);"></div>
+    <div class="container" style="position:relative;">
+      <p class="eyebrow" style="justify-content:center;">Browse</p>
+      <h1 style="color:var(--white);">{{ collection.title | upcase }}</h1>
+      <p style="font-family:var(--font-mono);font-size:.62rem;color:var(--grey);margin-top:12px;letter-spacing:.12em;">
+        {{ collection.products_count }} mirror{{ collection.products_count | plural: '', 's' }}
+      </p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom:clamp(60px,8vw,100px);">
+    <!-- Filters -->
+    {% if collection.all_tags.size > 0 %}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid rgba(200,241,53,.08);">
+        <a href="{{ collection.url }}" style="padding:8px 18px;background:{% unless current_tags %}var(--lime){% else %}transparent{% endunless %};border:1.5px solid {% unless current_tags %}var(--lime){% else %}rgba(200,241,53,.2){% endunless %};color:{% unless current_tags %}var(--violet){% else %}var(--grey){% endunless %};font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;transition:all .2s;text-decoration:none;">All</a>
+        {% for tag in collection.all_tags %}
+          <a href="{{ collection.url }}/{{ tag | handle }}" style="padding:8px 18px;background:{% if current_tags contains tag %}var(--lime){% else %}transparent{% endif %};border:1.5px solid {% if current_tags contains tag %}var(--lime){% else %}rgba(200,241,53,.2){% endif %};color:{% if current_tags contains tag %}var(--violet){% else %}var(--grey){% endif %};font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;transition:all .2s;text-decoration:none;">{{ tag }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="product-grid">
+      {% for product in collection.products %}
+        <article class="pcard fade-up">
+          {% if product.available == false %}
+            <span class="pcard__badge" style="background:var(--grey);color:var(--dark);">Sold Out</span>
+          {% elsif product.compare_at_price > product.price %}
+            <span class="pcard__badge">Sale</span>
+          {% endif %}
+          <div class="pcard__img-wrap">
+            {% if product.featured_image %}
+              <img class="pcard__img" src="{{ product.featured_image | img_url: '600x800', crop: 'center' }}" {% if product.images.size > 1 %}data-hover-image="{{ product.images[1] | img_url: '600x800', crop: 'center' }}"{% endif %} alt="{{ product.title | escape }}" loading="lazy">
+            {% else %}
+              <div class="pcard__img-placeholder">{{ product.title }}</div>
+            {% endif %}
+            <button class="pcard__wishlist" aria-label="Add {{ product.title | escape }} to favourites" data-product-handle="{{ product.handle }}" data-product-title="{{ product.title | escape }}" data-product-url="{{ product.url }}" data-variant-id="{{ product.first_available_variant.id }}" data-image="{% if product.featured_image %}{{ product.featured_image | img_url: '220x280', crop: 'center' }}{% endif %}" data-price="{{ product.price | money }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="pcard__overlay">
+              <button class="pcard__quick-add" data-variant-id="{{ product.first_available_variant.id }}">+ Quick Add</button>
+            </div>
+          </div>
+          <div class="pcard__body">
+            <p class="pcard__brand">WYLL.</p>
+            <h2 class="pcard__name">{{ product.title }}</h2>
+            <p class="pcard__variants">{{ product.variants.size }} variant{{ product.variants.size | plural: '', 's' }}</p>
+            <div class="pcard__price-row">
+              <span class="pcard__price">{% if product.price_varies %}From {% endif %}{{ product.price_min | money }}</span>
+              {% if product.compare_at_price_min > product.price_min %}
+                <span class="pcard__compare">{{ product.compare_at_price_min | money }}</span>
+              {% endif %}
+            </div>
+            <a href="{{ product.url }}" class="pcard__atc">View Mirror →</a>
+          </div>
+        </article>
+      {% else %}
+        <div style="grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--grey);font-family:var(--font-mono);font-size:.75rem;border:1px solid rgba(200,241,53,.08);">
+          No products yet. Add some in your Shopify admin.
+        </div>
+      {% endfor %}
+    </div>
+
+    {% paginate collection.products by 12 %}
+      {% if paginate.pages > 1 %}
+        <div style="display:flex;justify-content:center;gap:8px;margin-top:clamp(40px,5vw,64px);">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}" class="btn btn-outline">← Prev</a>
+          {% endif %}
+          <span style="font-family:var(--font-mono);font-size:.65rem;color:var(--grey);display:flex;align-items:center;padding:0 16px;">
+            {{ paginate.current_page }} / {{ paginate.pages }}
+          </span>
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}" class="btn btn-outline">Next →</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main Collection",
+  "settings": []
+}
+{% endschema %}

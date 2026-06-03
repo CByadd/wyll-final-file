@@ -1,0 +1,117 @@
+<section class="collection-section">
+  <div class="container">
+    <div class="section-hd fade-up">
+      <div>
+        <p class="eyebrow">Curated Art</p>
+        <h2 class="section-hd__title">THE COLLECTION</h2>
+      </div>
+      <a href="/collections/all" class="btn btn-outline">Shop All →</a>
+    </div>
+
+    <div class="product-grid">
+      {% assign col = collections[section.settings.collection] %}
+      {% if col != blank and col.products.size > 0 %}
+        {% for product in col.products limit: section.settings.products_count %}
+          {%- assign has_sale = false -%}
+          {%- if product.compare_at_price > product.price -%}{%- assign has_sale = true -%}{%- endif -%}
+          <article class="pcard fade-up" itemscope itemtype="https://schema.org/Product">
+            {% if product.metafields.custom.badge != blank %}
+              <span class="pcard__badge">{{ product.metafields.custom.badge }}</span>
+            {% elsif forloop.index == 1 %}
+              <span class="pcard__badge">Limited Edition</span>
+            {% elsif forloop.index == 2 %}
+              <span class="pcard__badge">Viral Favourite</span>
+            {% elsif has_sale %}
+              <span class="pcard__badge">Sale</span>
+            {% endif %}
+
+            <div class="pcard__img-wrap">
+              {% if product.featured_image %}
+                <img class="pcard__img"
+                     src="{{ product.featured_image | img_url: '600x800', crop: 'center' }}"
+                     {% if product.images.size > 1 %}data-hover-image="{{ product.images[1] | img_url: '600x800', crop: 'center' }}"{% endif %}
+                     alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                     loading="{% if forloop.index <= 3 %}eager{% else %}lazy{% endif %}"
+                     itemprop="image">
+              {% else %}
+                <div class="pcard__img-placeholder">{{ product.title }}</div>
+              {% endif %}
+
+              <button class="pcard__wishlist" aria-label="Add {{ product.title | escape }} to favourites" data-product-handle="{{ product.handle }}" data-product-title="{{ product.title | escape }}" data-product-url="{{ product.url }}" data-variant-id="{{ product.first_available_variant.id }}" data-image="{% if product.featured_image %}{{ product.featured_image | img_url: '220x280', crop: 'center' }}{% endif %}" data-price="{{ product.price | money }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+              </button>
+
+              <div class="pcard__overlay">
+                <button class="pcard__quick-add"
+                        data-variant-id="{{ product.first_available_variant.id }}"
+                        aria-label="Quick add {{ product.title }}">
+                  + Quick Add
+                </button>
+              </div>
+            </div>
+
+            <div class="pcard__body">
+              <p class="pcard__brand">WYLL.</p>
+              <h3 class="pcard__name" itemprop="name">{{ product.title }}</h3>
+              <p class="pcard__variants">
+                {% assign opts = product.options_with_values | map: 'values' | join: ' / ' %}
+                {{ opts | truncate: 40 }}
+              </p>
+              <div class="pcard__price-row" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                <span class="pcard__price" itemprop="price">
+                  {% if product.price_varies %}From {% endif %}{{ product.price_min | money }}
+                </span>
+                {% if has_sale %}
+                  <span class="pcard__compare">{{ product.compare_at_price_min | money }}</span>
+                  <span class="pcard__saving">
+                    {{ product.compare_at_price_min | minus: product.price_min | times: 100 | divided_by: product.compare_at_price_min }}% OFF
+                  </span>
+                {% endif %}
+              </div>
+              <a href="{{ product.url }}" class="pcard__atc" itemprop="url">View Mirror →</a>
+            </div>
+          </article>
+        {% endfor %}
+
+      {% else %}
+        {%- assign demo = "Diet Coke Mirror,Uno Reverse Mirror,Razor Blade Mirror,Custom Shape Mirror,Neon Sign Mirror,Pop Art Mirror" | split: "," -%}
+        {%- assign prices = "4999,3999,2100,5999,3499,2999" | split: "," -%}
+        {%- assign sizes = "4×2 ft / 2×1 ft,3×2 ft / 24×16 in,14 / 22 / 30 in,Your Shape,24×18 in,18×12 in" | split: "," -%}
+        {%- assign badges = "Limited Edition,Viral Favourite,Sharp Style,Custom,New Drop,Best Seller" | split: "," -%}
+        {% for name in demo %}
+          <article class="pcard fade-up">
+            <span class="pcard__badge">{{ badges[forloop.index0] }}</span>
+            <div class="pcard__img-wrap">
+              <div class="pcard__img-placeholder">{{ name }}</div>
+              <button class="pcard__wishlist" aria-label="Add {{ name | escape }} to favourites" data-product-handle="{{ name | handleize }}" data-product-title="{{ name | escape }}" data-product-url="/collections/all">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+              </button>
+              <div class="pcard__overlay">
+                <button class="pcard__quick-add">+ Quick Add</button>
+              </div>
+            </div>
+            <div class="pcard__body">
+              <p class="pcard__brand">WYLL.</p>
+              <h3 class="pcard__name">{{ name }}</h3>
+              <p class="pcard__variants">{{ sizes[forloop.index0] }}</p>
+              <div class="pcard__price-row">
+                <span class="pcard__price">₹{{ prices[forloop.index0] }}</span>
+              </div>
+              <a href="/collections/all" class="pcard__atc">View Mirror →</a>
+            </div>
+          </article>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_count", "label": "Number of Products", "min": 2, "max": 12, "step": 1, "default": 6 }
+  ]
+}
+{% endschema %}

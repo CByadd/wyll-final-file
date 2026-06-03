@@ -1,0 +1,24 @@
+<section class="editable-page policy-page">
+  <div class="container">
+    <div class="editable-page__hero fade-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1>{{ section.settings.heading }}</h1>
+      <p>{{ section.settings.updated_text }}</p>
+    </div>
+    <div class="policy-content fade-up">
+      {{ section.settings.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Terms and conditions",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "WYLL Store" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Terms & Conditions" },
+    { "type": "text", "id": "updated_text", "label": "Updated text", "default": "Last updated: May 2026" },
+    { "type": "richtext", "id": "content", "label": "Terms content", "default": "<p>By using this website or placing an order with WYLL, you agree to these terms. Product photos, colours, dimensions, and finishes are shown as accurately as possible, but minor variation may occur due to screen settings, materials, production, and lighting.</p><p>Orders are accepted subject to product availability, successful payment, accurate customer information, and serviceability of the delivery address. WYLL may contact you to verify order details before dispatch.</p><p>Prices, offers, shipping timelines, and product availability may change without prior notice. Custom or made-to-order products may require additional production time and may not be eligible for cancellation after work has started.</p><p>All content, product designs, images, copy, and branding on this website belong to WYLL or their respective owners and may not be copied or reused without permission.</p><p>For support, order questions, or custom requests, contact WYLL through the Contact page.</p>" }
+  ]
+}
+{% endschema %}

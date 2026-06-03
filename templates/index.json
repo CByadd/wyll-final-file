@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "marquee-divider": {
+      "type": "marquee-divider",
+      "settings": {}
+    },
+    "new-drops": {
+      "type": "new-drops",
+      "settings": {}
+    },
+    "stats": {
+      "type": "stats",
+      "settings": {}
+    },
+    "combo-offer": {
+      "type": "combo-offer",
+      "settings": {}
+    },
+    "single-media-feature": {
+      "type": "single-media-feature",
+      "settings": {}
+    },
+    "spotlight": {
+      "type": "spotlight",
+      "settings": {}
+    },
+    "reel-section": {
+      "type": "reel-section",
+      "settings": {}
+    },
+    "process": {
+      "type": "process",
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {}
+    },
+    "image-cta": {
+      "type": "image-cta",
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {}
+    },
+    "newsletter-cta": {
+      "type": "newsletter-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "marquee-divider",
+    "new-drops",
+    "stats",
+    "combo-offer",
+    "single-media-feature",
+    "spotlight",
+    "reel-section",
+    "process",
+    "testimonials",
+    "image-cta",
+    "faq",
+    "newsletter-cta"
+  ]
+}

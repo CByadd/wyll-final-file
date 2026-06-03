@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "terms-conditions-main",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

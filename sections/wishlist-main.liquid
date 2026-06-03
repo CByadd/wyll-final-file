@@ -1,0 +1,27 @@
+<section class="editable-page wishlist-page">
+  <div class="container">
+    <div class="editable-page__hero fade-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1>{{ section.settings.heading }}</h1>
+      <p>{{ section.settings.intro }}</p>
+    </div>
+    <div class="wishlist-grid" data-wishlist-grid>
+      <div class="wishlist-empty">
+        <h2>Your wishlist is empty</h2>
+        <p>Save mirrors from product cards and come back when you are ready to order.</p>
+        <a href="/collections/all" class="btn btn-primary">Shop Mirrors</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wishlist page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Saved for Later" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "WISHLIST" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Keep your favourite WYLL mirrors here and move them to cart whenever you are ready." }
+  ]
+}
+{% endschema %}

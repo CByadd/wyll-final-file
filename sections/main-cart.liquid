@@ -1,0 +1,124 @@
+<div style="padding-top:calc(var(--header-h) + 37px + 32px);padding-bottom:clamp(60px,8vw,100px);">
+  <div class="container">
+    <div style="margin-bottom:clamp(32px,5vw,56px);">
+      <p class="eyebrow">Review & Checkout</p>
+      <h1 style="color:var(--white);">YOUR<br><span class="lime">CART.</span></h1>
+    </div>
+
+    {% if cart.item_count == 0 %}
+      <div style="text-align:center;padding:80px 20px;border:1px solid rgba(200,241,53,.08);">
+        <p style="font-family:var(--font-display);font-size:clamp(3rem,8vw,5rem);color:rgba(200,241,53,.08);margin-bottom:16px;">EMPTY</p>
+        <p style="font-family:var(--font-mono);font-size:.72rem;color:var(--grey);margin-bottom:32px;">Nothing here yet. Go find your mirror.</p>
+        <a href="/collections/all" class="btn btn-primary">Shop All Mirrors →</a>
+      </div>
+    {% else %}
+      <form action="/cart" method="post" novalidate>
+        <div style="display:grid;grid-template-columns:1fr min(380px,100%);gap:clamp(24px,4vw,48px);">
+
+          <!-- Items -->
+          <div>
+            {% for item in cart.items %}
+              <div style="display:flex;gap:clamp(14px,3vw,24px);padding:clamp(16px,3vw,24px) 0;border-bottom:1px solid rgba(200,241,53,.07);">
+                <a href="{{ item.url }}" style="flex-shrink:0;">
+                  <img src="{{ item.image | img_url: '160x200', crop: 'center' }}"
+                       alt="{{ item.title | escape }}"
+                       style="width:clamp(80px,12vw,120px);aspect-ratio:4/5;object-fit:cover;border:1px solid rgba(200,241,53,.1);" loading="lazy">
+                </a>
+                <div style="flex:1;min-width:0;">
+                  <a href="{{ item.url }}" style="color:var(--white);text-decoration:none;">
+                    <p style="font-family:var(--font-display);font-size:clamp(1.2rem,3vw,1.8rem);margin-bottom:4px;line-height:1.1;">{{ item.product.title }}</p>
+                  </a>
+                  <p style="font-family:var(--font-mono);font-size:.6rem;color:var(--grey);letter-spacing:.08em;margin-bottom:10px;">{{ item.variant.title }}</p>
+                  <p style="font-family:var(--font-mono);font-size:.85rem;color:var(--lime);font-weight:700;margin-bottom:12px;">{{ item.final_price | money }}</p>
+                  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;border:1.5px solid rgba(200,241,53,.2);">
+                      <button type="button" class="qty-btn" data-action="minus" style="width:36px;height:36px;background:transparent;border:none;color:var(--lime);font-size:1rem;cursor:pointer;">−</button>
+                      <input type="number" name="updates[]" value="{{ item.quantity }}" min="1"
+                             style="width:44px;height:36px;background:transparent;border:none;border-left:1.5px solid rgba(200,241,53,.15);border-right:1.5px solid rgba(200,241,53,.15);color:var(--white);font-family:var(--font-mono);font-size:.8rem;text-align:center;outline:none;">
+                      <button type="button" class="qty-btn" data-action="plus" style="width:36px;height:36px;background:transparent;border:none;color:var(--lime);font-size:1rem;cursor:pointer;">+</button>
+                    </div>
+                    <a href="/cart/change?id={{ item.key }}&quantity=0"
+                       style="font-family:var(--font-mono);font-size:.58rem;color:var(--grey);text-decoration:none;letter-spacing:.08em;transition:color .2s;"
+                       onmouseover="this.style.color='#ff4444'" onmouseout="this.style.color='var(--grey)'">
+                      Remove
+                    </a>
+                  </div>
+                </div>
+                <div style="flex-shrink:0;text-align:right;display:flex;flex-direction:column;align-items:flex-end;">
+                  <p style="font-family:var(--font-display);font-size:1.4rem;color:var(--lime);">{{ item.final_line_price | money }}</p>
+                </div>
+              </div>
+            {% endfor %}
+
+            <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="submit" name="update" class="btn btn-ghost" style="font-size:.65rem;">Update Cart</button>
+              <a href="/collections/all" class="btn btn-outline" style="font-size:.65rem;">← Continue Shopping</a>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div>
+            <div style="background:rgba(26,10,60,.4);border:1px solid rgba(200,241,53,.12);padding:clamp(20px,4vw,36px);position:sticky;top:calc(var(--header-h) + 60px);">
+              <p style="font-family:var(--font-mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-bottom:24px;">Order Summary</p>
+
+              {% for item in cart.items %}
+                <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                  <span style="font-family:var(--font-mono);font-size:.65rem;color:var(--grey);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:8px;">
+                    {{ item.product.title | truncate: 22 }} × {{ item.quantity }}
+                  </span>
+                  <span style="font-family:var(--font-mono);font-size:.65rem;color:var(--white);flex-shrink:0;">{{ item.final_line_price | money }}</span>
+                </div>
+              {% endfor %}
+
+              {% if cart.total_discounts > 0 %}
+                <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(200,241,53,.08);margin-top:4px;">
+                  <span style="font-family:var(--font-mono);font-size:.62rem;color:var(--lime);">Savings</span>
+                  <span style="font-family:var(--font-mono);font-size:.62rem;color:var(--lime);">− {{ cart.total_discounts | money }}</span>
+                </div>
+              {% endif %}
+
+              <div style="border-top:1px solid rgba(200,241,53,.1);margin:16px 0 20px;padding-top:20px;display:flex;justify-content:space-between;align-items:baseline;">
+                <span style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);">Total</span>
+                <span style="font-family:var(--font-display);font-size:2rem;color:var(--lime);">{{ cart.total_price | money }}</span>
+              </div>
+              <p style="font-family:var(--font-mono);font-size:.58rem;color:var(--grey);margin-bottom:16px;">Free delivery on every order. Taxes shown at checkout.</p>
+
+              <!-- Coupon -->
+              <div style="display:flex;margin-bottom:16px;">
+                <input type="text" name="coupon_code" placeholder="Coupon code"
+                       style="flex:1;background:rgba(8,4,21,.6);border:1.5px solid rgba(200,241,53,.15);border-right:none;color:var(--white);font-family:var(--font-mono);font-size:.65rem;padding:10px 14px;outline:none;">
+                <button type="button" style="padding:10px 16px;background:rgba(200,241,53,.08);border:1.5px solid rgba(200,241,53,.15);color:var(--lime);font-family:var(--font-mono);font-size:.62rem;cursor:pointer;">Apply</button>
+              </div>
+
+              <a href="/checkout" style="display:block;width:100%;padding:16px;background:var(--lime);color:var(--violet);font-family:var(--font-display);font-size:1.6rem;letter-spacing:.04em;text-align:center;text-decoration:none;transition:all .3s;margin-bottom:8px;"
+                 onmouseover="this.style.background='#fff'" onmouseout="this.style.background='var(--lime)'">
+                Checkout →
+              </a>
+
+              <div style="display:flex;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap;">
+                <span style="font-family:var(--font-mono);font-size:.52rem;color:rgba(200,241,53,.4);display:flex;align-items:center;gap:4px;">✓ Secure</span>
+                <span style="font-family:var(--font-mono);font-size:.52rem;color:rgba(200,241,53,.4);display:flex;align-items:center;gap:4px;">✓ Free Delivery</span>
+                <span style="font-family:var(--font-mono);font-size:.52rem;color:rgba(200,241,53,.4);display:flex;align-items:center;gap:4px;">✓ 7-Day Returns</span>
+              </div>
+
+              <div style="display:flex;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap;">
+                {% assign pay_methods = "UPI,VISA,MC,Amex,Net Banking,EMI,COD" | split: "," %}
+                {% for method in pay_methods %}
+                  <span style="padding:3px 7px;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.08);font-family:var(--font-mono);font-size:.48rem;color:rgba(245,245,240,.35);font-weight:700;">{{ method }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main Cart",
+  "settings": []
+}
+{% endschema %}

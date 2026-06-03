@@ -1,0 +1,24 @@
+<section class="editable-page policy-page">
+  <div class="container">
+    <div class="editable-page__hero fade-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1>{{ section.settings.heading }}</h1>
+      <p>{{ section.settings.updated_text }}</p>
+    </div>
+    <div class="policy-content fade-up">
+      {{ section.settings.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shipping policy page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "WYLL Store" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shipping Policy" },
+    { "type": "text", "id": "updated_text", "label": "Updated text", "default": "Last updated: May 2026" },
+    { "type": "richtext", "id": "content", "label": "Shipping policy content", "default": "<p>WYLL ships acrylic mirror decor products across India through trusted courier partners. Every order is packed with protective layers to reduce transit risk.</p><p>Standard orders usually dispatch within 2 working days unless the product is custom, made-to-order, or temporarily delayed. Delivery timelines depend on the destination PIN code and courier serviceability.</p><p>Tracking details are shared after dispatch. Please inspect the package at delivery and record a clear unboxing video before opening the product.</p><p>If a shipment arrives visibly damaged, refuse delivery where possible or contact WYLL within 24 hours with photos, order details, and the unboxing video.</p>" }
+  ]
+}
+{% endschema %}

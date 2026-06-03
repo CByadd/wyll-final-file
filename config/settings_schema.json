@@ -1,0 +1,94 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "WYLL Mirror Store",
+    "theme_version": "1.0.0",
+    "theme_author": "WYLL",
+    "theme_documentation_url": "https://convbox.myshopify.com",
+    "theme_support_url": "https://convbox.myshopify.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Neon Lime",
+        "default": "#C8F135"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Deep Violet",
+        "default": "#1A0A3C"
+      }
+    ]
+  },
+  {
+    "name": "Brand and SEO",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "text",
+        "id": "default_seo_title",
+        "label": "Default SEO title",
+        "default": "WYLL Store - Diet Coke, Uno & Razor Acrylic Mirrors"
+      },
+      {
+        "type": "textarea",
+        "id": "default_seo_description",
+        "label": "Default SEO description",
+        "default": "Shop WYLL 2mm acrylic mirror wall art, including Diet Coke mirror, Uno card mirror, Razor Blade mirror, custom acrylic mirrors, UV print decor, and pop-culture mirrors shipped across India."
+      }
+    ]
+  },
+  {
+    "name": "Buttons",
+    "settings": [
+      {
+        "type": "color",
+        "id": "btn_bg_color",
+        "label": "Button Background Color",
+        "default": "#C8F135"
+      },
+      {
+        "type": "color",
+        "id": "btn_text_color",
+        "label": "Button Text Color",
+        "default": "#1A0A3C"
+      },
+      {
+        "type": "color",
+        "id": "btn_hover_bg_color",
+        "label": "Button Hover Background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "btn_hover_text_color",
+        "label": "Button Hover Text",
+        "default": "#1A0A3C"
+      },
+      {
+        "type": "range",
+        "id": "btn_border_radius",
+        "label": "Button Corner Radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "default": 4
+      },
+      {
+        "type": "checkbox",
+        "id": "hide_all_buttons",
+        "label": "Hide All Buttons Globally",
+        "default": false
+      }
+    ]
+  }
+]
